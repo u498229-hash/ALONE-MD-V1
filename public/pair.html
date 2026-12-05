@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Pair your WhatsApp account with UZAIR MD BOT using a secure website pairing code.">
+  <title>WhatsApp Pairing | UZAIR MD BOT</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/pairing.css">
+  <script src="/pairing.js" defer></script>
+</head>
+<body>
+  <div class="space-glow" aria-hidden="true"></div>
+  <div class="constellation constellation-one" aria-hidden="true"></div>
+  <div class="constellation constellation-two" aria-hidden="true"></div>
+
+  <header class="topbar" id="home">
+    <div class="header-main">
+      <a class="brand" href="#home" aria-label="UZAIR MD BOT pairing home">
+        <span class="brand-mark" aria-hidden="true">U</span>
+        <span class="brand-copy"><strong>UZAIR <i>MD BOT</i></strong><small data-i18n="brandSubtitle">WHATSAPP PAIRING SYSTEM</small></span>
+      </a>
+      <div class="header-actions">
+        <button id="aboutButton" class="icon-button about-button" type="button" aria-label="About this portal" title="About">•••</button>
+        <div class="language-control">
+          <button id="languageButton" class="icon-button language-button" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Choose language">EN</button>
+          <div id="languageMenu" class="language-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-language="en" aria-checked="true">English</button>
+            <button type="button" role="menuitemradio" data-language="ur" aria-checked="false">Roman Urdu</button>
+          </div>
+        </div>
+        <button id="themeButton" class="icon-button theme-button" type="button" aria-label="Switch to light theme" title="Switch theme">☼</button>
+        <button id="installButton" class="install-button" type="button" aria-label="Install app" title="Install app"><span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="nav-active" href="#pairing" data-i18n="navPair">PAIRING HOME</a>
+      <a href="#guide" data-i18n="navGuide">PAIRING GUIDE</a>
+      <a href="#commands" data-i18n="navCommands">BOT COMMANDS</a>
+      <a href="#aboutDialog" id="navAbout">ABOUT</a>
+    </nav>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="hero panel" aria-labelledby="hero-title">
+      <div class="hero-topline"><span class="pulse-dot"></span><span data-i18n="secureLine">IRON · STEEL · SECURE</span><span class="hero-version">PAIRING PORTAL</span></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="heroEyebrow">MULTI-DEVICE · WHATSAPP</p>
+          <h1 id="hero-title">UZAIR<br><span>MD BOT</span></h1>
+          <p class="hero-description" data-i18n="heroDescription">Link WhatsApp to the bot with a short-lived pairing code.</p>
+        </div>
+        <div class="hero-orbit" aria-label="UZAIR MD BOT avatar">
+          <span class="orbit-ring"></span>
+          <img class="orbit-avatar" src="/bot-avatar.jpg" alt="UZAIR MD BOT avatar">
+          <span class="orbit-spark spark-one"></span><span class="orbit-spark spark-two"></span>
+        </div>
+      </div>
+      <div class="hero-stats" aria-label="Pairing status summary">
+        <div class="hero-stat"><strong>01</strong><span data-i18n="statBackend">LIVE BACKEND</span></div>
+        <div class="hero-stat"><strong id="heroLinked">—</strong><span data-i18n="statLinked">LINKED ACCOUNTS</span></div>
+        <div class="hero-stat"><strong>02:00</strong><span data-i18n="statValidity">CODE VALIDITY</span></div>
+      </div>
+    </section>
+
+    <section id="pairing" class="pairing-section" aria-labelledby="pairing-title">
+      <div class="section-heading">
+        <div><p class="eyebrow" data-i18n="sectionKicker">SECURE CONNECTION</p><h2 id="pairing-title" data-i18n="pairingTitle">Connect WhatsApp</h2></div>
+        <span class="live-pill"><span class="pulse-dot"></span><span id="backendBadge" data-i18n="checking">Checking…</span></span>
+      </div>
+      <div class="stepper" aria-label="Pairing steps">
+        <div class="step active"><span>1</span><b data-i18n="stepServer">SERVER</b></div><i></i>
+        <div class="step"><span>2</span><b data-i18n="stepNumber">NUMBER</b></div><i></i>
+        <div class="step"><span>3</span><b data-i18n="stepCode">CODE</b></div>
+      </div>
+
+      <div class="connection-grid">
+        <section id="serverCard" class="server-card panel" aria-label="Pairing server">
+          <button id="serverToggle" class="server-card-head" type="button" aria-expanded="true" aria-controls="serverOptions">
+            <span class="server-icon" aria-hidden="true">◈</span>
+            <span class="server-head-copy"><small data-i18n="selectedEndpoint">SELECTED SERVER</small><strong data-i18n="mainServer">MAIN PAIRING SERVER</strong></span>
+            <span class="server-head-state"><i class="pulse-dot"></i><span id="serverStatusText" data-i18n="checking">CHECKING…</span><b class="chevron">⌄</b></span>
+          </button>
+          <div id="serverOptions" class="server-options">
+            <button id="serverOption" class="server-option selected" type="button" aria-pressed="true">
+              <span class="server-option-mark">01</span><span><strong data-i18n="mainServer">Main pairing server</strong><small data-i18n="singleBackend">One live WhatsApp backend process</small></span><i class="server-option-dot"></i>
+            </button>
+            <div class="server-meta"><span><b>01</b> <span data-i18n="backendNode">BACKEND NODE</span></span><span id="serverLoad">—</span></div>
+          </div>
+          <p class="server-note"><span aria-hidden="true">✦</span> <span data-i18n="noPool">One real backend · no simulated server pool.</span></p>
+        </section>
+
+        <section class="form-card panel" aria-labelledby="formTitle">
+          <div class="form-heading"><span class="form-step">02</span><div><p class="micro-label" data-i18n="stepNumberCaps">STEP 02 · YOUR ACCOUNT</p><h3 id="formTitle" data-i18n="numberTitle">Enter your WhatsApp number</h3></div></div>
+          <form id="pairForm" novalidate>
+            <label for="phone" data-i18n="phoneLabel">PHONE NUMBER</label>
+            <div class="phone-wrap"><span class="phone-prefix" aria-hidden="true">+</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="e.g. 923001234567" required></div>
+            <p class="hint" data-i18n="numberHint">Add the country code. Local Pakistan (03…) and Bangladesh (01…) numbers are recognized.</p>
+            <button id="submitButton" class="primary-button" type="submit"><span data-i18n="requestCode">GENERATE PAIRING CODE</span><span aria-hidden="true">↗</span></button>
+          </form>
+          <p id="status" class="status" role="status" aria-live="polite" data-i18n="privacyNote">Your number is sent only to this bot server to request a WhatsApp pairing code.</p>
+
+          <section id="codePanel" class="code-panel" hidden aria-labelledby="codeTitle">
+            <div class="code-title-row"><div><p class="micro-label" data-i18n="stepCodeCaps">STEP 03 · LINK DEVICE</p><h4 id="codeTitle" data-i18n="yourCode">YOUR PAIRING CODE</h4></div><span id="countdown" class="countdown"></span></div>
+            <div class="code-row"><code id="pairCode" class="pair-code">----</code><button id="copyButton" class="copy-button" type="button" data-i18n="copy">Copy</button></div>
+            <ol class="mini-steps"><li data-i18n="waStep1">Open WhatsApp on your phone.</li><li data-i18n="waStep2">Settings → Linked devices → Link a device.</li><li data-i18n="waStep3">Choose “Link with phone number instead” and enter this code.</li></ol>
+            <p class="code-warning" data-i18n="codeWarning">Keep this code private. Anyone with it may link a device to your WhatsApp account.</p>
+          </section>
+        </section>
+      </div>
+    </section>
+
+    <section class="qr-section panel" aria-labelledby="qrTitle">
+      <button id="qrToggle" class="qr-toggle" type="button" aria-expanded="false" aria-controls="qrContent">
+        <span class="qr-symbol" aria-hidden="true">▦</span><span class="qr-toggle-copy"><small data-i18n="qrKicker">EXTRA TOOL</small><strong id="qrTitle" data-i18n="qrTitleText">QR TEXT UTILITY</strong></span><span class="qr-toggle-note" data-i18n="qrOpen">OPEN TOOL</span><b class="chevron">⌄</b>
+      </button>
+      <div id="qrContent" class="qr-content" hidden>
+        <p class="qr-description" data-i18n="qrDescription">Create a scannable QR for any link or text, or place the current pairing code inside one.</p>
+        <p class="qr-warning"><strong data-i18n="notLogin">Not a WhatsApp login QR.</strong> <span data-i18n="qrWarning">WhatsApp account linking still uses the pairing code above.</span></p>
+        <form id="qrForm" class="qr-form">
+          <label for="qrText" data-i18n="qrInputLabel">TEXT OR LINK TO ENCODE</label>
+          <div class="qr-input-row"><input id="qrText" name="text" type="text" maxlength="500" autocomplete="off" placeholder="https://example.com" required><button class="secondary-button" type="submit" data-i18n="makeQr">MAKE QR</button></div>
+          <button id="usePairCode" class="text-button" type="button" data-i18n="useCurrentCode" disabled>Use current pairing code</button>
+        </form>
+        <div id="qrResult" class="qr-result" hidden><img id="qrImage" alt="Generated QR code"><div class="qr-result-copy"><strong data-i18n="qrReady">QR ready to scan</strong><span id="qrCaption"></span><a id="qrDownload" class="text-button" download="uzair-md-qr.png" data-i18n="downloadQr">Download QR image</a></div></div>
+        <p id="qrStatus" class="qr-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="telemetry-section" aria-labelledby="telemetryTitle">
+      <div class="section-heading compact-heading"><div><p class="eyebrow" data-i18n="localStatus">LOCAL STATUS</p><h2 id="telemetryTitle" data-i18n="telemetryTitle">Backend telemetry</h2></div><span id="lastUpdated" class="updated-label">—</span></div>
+      <div class="telemetry-grid">
+        <article class="telemetry-card panel"><span class="telemetry-icon">◉</span><strong id="telemetryOnline">—</strong><span data-i18n="backendState">Backend state</span></article>
+        <article class="telemetry-card panel"><span class="telemetry-icon">⌁</span><strong id="activeConnections">—</strong><span data-i18n="linkedAccounts">Linked accounts</span></article>
+        <article class="telemetry-card panel"><span class="telemetry-icon">⌛</span><strong id="pendingPairs">—</strong><span data-i18n="pendingRequests">Pending pair requests</span></article>
+        <article class="telemetry-card panel"><span class="telemetry-icon">◷</span><strong id="uptimeValue">—</strong><span data-i18n="processUptime">Process uptime</span></article>
+      </div>
+      <p class="telemetry-note" data-i18n="telemetryNote">Counts are read from this bot process only. No visitor counts or remote server pool are reported.</p>
+    </section>
+
+    <section id="guide" class="guide-section" aria-labelledby="guideTitle">
+      <div class="section-heading compact-heading"><div><p class="eyebrow" data-i18n="guideKicker">PAIRING GUIDE</p><h2 id="guideTitle" data-i18n="guideTitleText">Link in three steps</h2></div></div>
+      <div class="guide-grid">
+        <article class="guide-card panel"><span class="guide-number">01</span><h3 data-i18n="guideOneTitle">Enter your number</h3><p data-i18n="guideOne">Use the WhatsApp number you own. Add the country code or enter a recognized local format.</p></article>
+        <article class="guide-card panel"><span class="guide-number">02</span><h3 data-i18n="guideTwoTitle">Request the code</h3><p data-i18n="guideTwo">Keep this page open while the bot requests a temporary pairing code from WhatsApp.</p></article>
+        <article class="guide-card panel"><span class="guide-number">03</span><h3 data-i18n="guideThreeTitle">Link your device</h3><p data-i18n="guideThree">In WhatsApp, open Linked devices and choose “Link with phone number instead”. Enter the code before it expires.</p></article>
+      </div>
+    </section>
+
+    <section id="commands" class="commands-section panel">
+      <div class="commands-intro"><p class="eyebrow" data-i18n="afterPairing">AFTER PAIRING</p><h2 id="commandsTitle" data-i18n="commandsTitleText">Explore the bot menu</h2><p data-i18n="commandsDescription">Send .menu in WhatsApp to see the commands available to your connected account.</p></div>
+      <div class="feature-chips"><span>General &amp; utilities</span><span>Groups &amp; moderation</span><span>Media &amp; stickers</span><span>AI &amp; image tools</span><span>Search &amp; information</span><span>Games &amp; fun</span></div>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faqTitle">
+      <div class="section-heading compact-heading"><div><p class="eyebrow" data-i18n="helpKicker">HELP</p><h2 id="faqTitle" data-i18n="faqTitleText">Pairing questions</h2></div></div>
+      <details class="faq-item panel"><summary data-i18n="faqCodeQuestion">My code did not arrive or has expired</summary><p data-i18n="faqCodeAnswer">Confirm the number and country code, check that the phone can use WhatsApp, then request a fresh code after the current attempt expires.</p></details>
+      <details class="faq-item panel"><summary data-i18n="faqNumberQuestion">Which number format should I use?</summary><p data-i18n="faqNumberAnswer">Enter 10–15 digits with the country code. Local Pakistan numbers beginning 03 and Bangladesh mobile numbers beginning 01 are converted automatically.</p></details>
+      <details class="faq-item panel"><summary data-i18n="faqPrivacyQuestion">Is the QR utility used to log in?</summary><p data-i18n="faqPrivacyAnswer">No. It encodes ordinary text or a link only. Account linking uses the temporary pairing code generated by WhatsApp.</p></details>
+    </section>
+
+    <footer class="page-footer"><span class="secure-dot" aria-hidden="true"></span><span data-i18n="footerText">Pairing codes are private and expire after two minutes. This page does not display or store your WhatsApp session credentials.</span><span class="footer-brand">UZAIR MD BOT <i>·</i> <span data-i18n="singleBackendFoot">ONE BACKEND</span></span></footer>
+  </main>
+
+  <dialog id="aboutDialog" class="about-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
+    <p class="eyebrow" data-i18n="aboutKicker">ABOUT THIS PORTAL</p><h2>UZAIR MD BOT</h2>
+    <p data-i18n="aboutText">This website requests a WhatsApp pairing code from the bot’s own backend. It does not collect visitor analytics or provide bot customization.</p>
+    <p class="dialog-note" data-i18n="aboutNote">Only pair a number you own or are authorized to link.</p>
+  </dialog>
+</body>
+</html>

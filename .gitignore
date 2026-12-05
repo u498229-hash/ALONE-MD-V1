@@ -1,0 +1,12 @@
+node_modules/
+sessions/
+auth_info_baileys/
+.env
+.env.*
+!.env.example
+database/*.json
+logs/
+downloads/
+tmp/
+temp/
+*.log
