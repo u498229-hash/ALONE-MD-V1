@@ -288,7 +288,7 @@ label { margin-bottom: 6px; font-size: 8px; }
 .code-row { border-radius: 10px; }.pair-code { font-size: 25px; }.mini-steps { font-size: 9px; }.code-warning { font-size: 8px; }
 .qr-section { margin-top: 12px; clip-path: none; border-radius: 17px; }
 .telemetry-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.guide-grid { grid-template-columns: minmax(0,1fr); }.guide-card { min-height: 68px; }
-.commands-section { grid-template-columns: minmax(0,1fr); }.menu-preview { grid-column: auto; grid-row: auto; }
+.commands-section { grid-template-columns: minmax(0,1fr); }
 @media (min-width: 521px) { .hero-content { min-height: 163px; }.hero h1 { font-size: 43px; }.hero-orbit { flex-basis: 132px; width: 132px; height: 132px; }.orbit-avatar { width: 84px; height: 84px; } }
 @media (max-width: 520px) {
   .topbar,.page-shell { width: calc(100% - 24px); }.brand-mark { flex-basis: 39px; width: 39px; height: 39px; font-size: 19px; }.brand-copy strong { font-size: 10px; }.brand-copy small { font-size: 6px; }

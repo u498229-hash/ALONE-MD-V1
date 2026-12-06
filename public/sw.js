@@ -1,7 +1,7 @@
 'use strict';
 
-const CACHE_NAME = 'alone-pairing-shell-v4';
-const APP_SHELL = ['/pair', '/pairing.css', '/pairing.js?v=3', '/manifest.webmanifest', '/alone-md-logo.png', '/menu.jpg'];
+const CACHE_NAME = 'alone-pairing-shell-v5';
+const APP_SHELL = ['/pair', '/pairing.css', '/pairing.js?v=3', '/manifest.webmanifest', '/alone-md-logo.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
