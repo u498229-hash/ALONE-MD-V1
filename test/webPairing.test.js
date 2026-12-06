@@ -57,7 +57,7 @@ async function readStatus(baseUrl, requestId) {
 test('status returns a generated pairing code from the backend manager', async (t) => {
   const pairManager = createPairManager();
   const { baseUrl } = await startTestServer(t, async (phone) => {
-    pairManager.setPending(phone, 'ABCD-EFGH');
+    pairManager.setPending(phone, 'ABCDEFGH');
   }, pairManager);
 
   const started = await requestCode(baseUrl, '447700900123');
@@ -67,13 +67,13 @@ test('status returns a generated pairing code from the backend manager', async (
   const status = await readStatus(baseUrl, started.data.requestId);
   assert.equal(status.response.status, 200);
   assert.equal(status.data.status, 'code');
-  assert.equal(status.data.code, 'ABCD-EFGH');
+  assert.equal(status.data.code, 'ABCDEFGH');
   assert.ok(status.data.expiresIn > 0);
 });
 
 test('startup rejection produces an actionable safe status instead of a silent generic wait', async (t) => {
   const { baseUrl } = await startTestServer(t, async () => {
-    throw new Error('Timed out connecting to WhatsApp before requesting a pairing code.');
+    throw new Error('Timed out waiting for WhatsApp pairing readiness.');
   });
 
   const started = await requestCode(baseUrl, '447700900124');

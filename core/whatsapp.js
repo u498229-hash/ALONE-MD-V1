@@ -138,10 +138,9 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
   if (!state.creds.registered && !pairRequested.has(clean)) {
     pairRequested.add(clean);
     try {
-      await withTimeout(
-        sock.waitForSocketOpen(),
-        20000,
-        'Timed out connecting to WhatsApp before requesting a pairing code.'
+      await sock.waitForConnectionUpdate(
+        (update) => Boolean(update.qr),
+        30000
       );
       const code          = await withTimeout(
         sock.requestPairingCode(clean),
@@ -149,14 +148,18 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
         'Timed out while requesting a WhatsApp pairing code.'
       );
       if (!code) throw new Error('WhatsApp returned an empty pairing code.');
-      const formattedCode = code?.match(/.{1,4}/g)?.join('-') || code;
+      const rawCode = String(code).trim().replace(/-/g, '');
+      if (!/^[A-Za-z0-9]{8}$/.test(rawCode)) {
+        throw new Error('WhatsApp returned a pairing code with an unexpected format.');
+      }
+      const formattedCode = `${rawCode.slice(0, 4)}-${rawCode.slice(4)}`;
 
       // Pairing codes are one-time credentials: keep them out of server logs.
       logger.success('WhatsApp pairing code generated.');
 
       pairManager.setPending(
         clean,
-        formattedCode,
+        rawCode,
         skipTelegram ? null : telegramChatId,
         skipTelegram ? null : telegramMsgId,
         skipTelegram ? null : telegramBot
