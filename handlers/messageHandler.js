@@ -17,6 +17,8 @@ const funCmd         = require('../commands/fun');
 const ccgenCmd       = require('../commands/ccgen');
 const utilityCmd     = require('../commands/utility');
 const searchCmd      = require('../commands/search');
+const imageSearchCmd = require('../commands/image');
+const mediaConvertCmd = require('../commands/media-conversion');
 const mediaCmd       = require('../commands/media');
 const songCmd        = require('../commands/song');
 const ytmp4Cmd       = require('../commands/ytmp4');
@@ -590,8 +592,11 @@ const handleMessage = async (sock, m, botNum) => {
         await numberinfoCmd.execute(sock, msg, args, ctx); break;
 
       // Search
+      case 'togif': case 'toonce': case 'toviewonce': case 'tovn': case 'toptt':
+      case 'toaudio': case 'toaud': case 'volaudio': case 'volvideo':
+        await mediaConvertCmd.run(sock, msg, args, ctx); break;
       case 'google': case 'search': await searchCmd.google(ctx); break;
-      case 'image': case 'img':     await searchCmd.image(ctx);  break;
+      case 'image': case 'img':     await imageSearchCmd.image(ctx); break;
       case 'lyrics':                await searchCmd.lyrics(ctx); break;
       case 'weather':               await searchCmd.weather(ctx); break;
       case 'wallpaper': case 'wp':  await wallpaperCmd.wallpaper(ctx); break;
@@ -1103,7 +1108,5 @@ module.exports = {
   setBotName,
   getBotName,
 };
-
-
 
 

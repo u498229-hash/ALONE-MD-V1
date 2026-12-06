@@ -6,7 +6,9 @@ const path = require('node:path');
 const { test } = require('node:test');
 const blockCommand = require('../commands/block');
 const shayariCommand = require('../commands/shayari');
-const { getActionCommand } = require('../commands/hug');
+const hugCommand = require('../commands/hug');
+const { formatPremiumMenu } = require('../commands/menu');
+const { getActionCommand } = hugCommand;
 
 const projectRoot = path.resolve(__dirname, '..');
 
@@ -74,6 +76,9 @@ test('block command validates targets before calling WhatsApp', async () => {
 test('anime action parser prefers the normalized command context over missing msg.body', () => {
   assert.equal(getActionCommand({ command: 'kiss' }, { message: {} }), 'kiss');
   assert.equal(getActionCommand({ body: '.wave @friend' }, { message: {} }), 'wave');
+  for (const alias of ['cry', 'kiss', 'slap', 'wave']) {
+    assert.ok(hugCommand.aliases.includes(alias), `.${alias} is exported by the hug plugin`);
+  }
 });
 
 test('shayari command replies locally without an external API', async () => {
@@ -83,6 +88,34 @@ test('shayari command replies locally without an external API', async () => {
   assert.equal(replies.length, 1);
   assert.match(replies[0], /Aaj ki Shayari/);
   assert.match(replies[0], /UZAIR MD BOT/);
+});
+
+test('menu formatter applies the selected Premium layout and keeps command entries', () => {
+  const input = [
+    '『 U Z A I R  M D 』',
+    '✦ Simple • Fast • Powerful',
+    '👑 Developer: UZAIR',
+    '━━━━━━━━━━━━',
+    '  🛠️  *GENERAL COMMANDS*',
+    '━━━━━━━━━━━━',
+    '╔══════════╗',
+    '║ 📋 .menu — View command list',
+    '╚══════════╝',
+    '━━━━━━━━━━━━',
+    '  🔍  *SEARCH COMMANDS*',
+    '━━━━━━━━━━━━',
+    '║ 🖼️ .image — Search images',
+  ].join('\n');
+  const output = formatPremiumMenu(input);
+
+  assert.match(output, /『 U Z A I R  M D 』/);
+  assert.match(output, /✦ Simple • Fast • Powerful/);
+  assert.match(output, /👑 Developer: UZAIR/);
+  assert.match(output, /01 \/ GENERAL/);
+  assert.match(output, /02 \/ SEARCH/);
+  assert.match(output, /› 📋 \.menu/);
+  assert.match(output, /› 🖼️ \.image/);
+  assert.doesNotMatch(output, /╔|╚|━━━━━━━━/);
 });
 
 test('menu-listed repaired aliases have routes and unsupported entries are not advertised', () => {
