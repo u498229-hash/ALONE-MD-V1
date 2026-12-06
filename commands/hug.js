@@ -51,6 +51,11 @@ const actionText = {
   smug: 'looks smug at', cringe: 'cringes at', glomp: 'glomps',
 };
 
+const getActionCommand = (extra, msg) => {
+  const raw = extra?.command || extra?.body || msg?.body || '';
+  return String(raw).trim().split(/\s+/)[0].replace(/^[^a-zA-Z0-9]/, '').toLowerCase();
+};
+
 module.exports = {
   name: 'hug',
   aliases: Object.keys(animeApis).filter(k => k !== 'hug'),
@@ -62,7 +67,7 @@ module.exports = {
     const { reply, react } = extra;
     const from = msg.key.remoteJid;
     const sender = msg.key.participant || msg.key.remoteJid;
-    const command = msg.body?.split(' ')[0].replace(/^[^a-zA-Z0-9]/, '').toLowerCase();
+    const command = getActionCommand(extra, msg);
     const mentioned = msg.message?.extendedTextMessage?.contextInfo?.mentionedJid || [];
 
     if (!animeApis[command]) return;
@@ -83,5 +88,6 @@ module.exports = {
     } catch(e) {
       await reply(makeBox(`🎌 ${command.toUpperCase()}`, `${senderName} ${action} ${targetName}!`));
     }
-  }
+  },
+  getActionCommand,
 };

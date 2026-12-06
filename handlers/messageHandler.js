@@ -18,6 +18,8 @@ const ccgenCmd       = require('../commands/ccgen');
 const utilityCmd     = require('../commands/utility');
 const searchCmd      = require('../commands/search');
 const mediaCmd       = require('../commands/media');
+const songCmd        = require('../commands/song');
+const ytmp4Cmd       = require('../commands/ytmp4');
 const adminCmd       = require('../commands/admin');
 const restrictCmd    = require('../commands/restrict');
 const installCmd     = require('../commands/install');
@@ -34,6 +36,7 @@ const hackCmd        = require('../commands/hack');
 const apkCmd         = require('../commands/apk');
 const capcutCmd      = require('../commands/capcut');
 const gdriveCmd      = require('../commands/gdrive');
+const teraboxCmd     = require('../commands/terabox');
 const mediafireCmd   = require('../commands/mediafire');
 const pinterestCmd   = require('../commands/pinterest');
 const qrCmd          = require('../commands/qr');
@@ -506,14 +509,15 @@ const handleMessage = async (sock, m, botNum) => {
       case 'emojimix':    await stickerCmd.emojimix(ctx);    break;
 
       // Media
-      case 'play': case 'song': await mediaCmd.play(ctx);  break;
+      case 'play':              await mediaCmd.play(ctx);  break;
+      case 'song':              await songCmd.execute(ctx); break;
       case 'video':             await mediaCmd.video(ctx);  break;
       case 'gif':               await mediaCmd.gif(ctx);    break;
       case 'tomp3':             await mediaCmd.tomp3(ctx);  break;
 
       // Downloader
-      case 'ytmp3':                    await downloaderCmd.ytmp3(ctx);      break;
-      case 'ytmp4':                    await downloaderCmd.ytmp4(ctx);      break;
+      case 'ytmp3':                    await songCmd.execute(ctx);          break;
+      case 'ytmp4':                    await ytmp4Cmd.execute(ctx);          break;
       case 'tiktok': case 'tt':        await downloaderCmd.tiktok(ctx);     break;
       case 'instagram': case 'ig':     await downloaderCmd.instagram(ctx);  break;
       case 'facebook': case 'fb':      await downloaderCmd.facebook(ctx);   break;
@@ -535,6 +539,8 @@ const handleMessage = async (sock, m, botNum) => {
         await mediafireCmd.execute(sock, msg, args, ctx); break;
       case 'pinterest': case 'pin': case 'pindl':
         await pinterestCmd.execute(sock, msg, args, ctx); break;
+      case 'terabox': case 'tb':
+        await teraboxCmd.terabox(ctx); break;
       case 'qr': case 'qrcode': case 'generateqr': case 'makeqr':
         await qrCmd.execute(sock, msg, args, ctx); break;
 
@@ -580,7 +586,7 @@ const handleMessage = async (sock, m, botNum) => {
         await phoneinfoCmd.execute(sock, msg, args, ctx); break;
       case 'ssweb': case 'screenshot': case 'ss': case 'webss':
         await sswebCmd.execute(sock, msg, args, ctx); break;
-      case 'numberinfo': case 'numinfo': case 'whonumber': case 'phonedata':
+      case 'numberinfo': case 'numinfo': case 'whonumber': case 'phonedata': case 'indiannumber':
         await numberinfoCmd.execute(sock, msg, args, ctx); break;
 
       // Search
@@ -615,8 +621,13 @@ const handleMessage = async (sock, m, botNum) => {
       case 'unrestrict':           await restrictCmd.unrestrict(ctx);  break;
       case 'vv': case 'viewonce':  await vv(ctx);                      break;
       case 'antidelete': case 'ad': await antidelete(ctx);             break;
-      case 'chatbotgc':            await chatbotCmd.chatbotgc(ctx);    break;
+      case 'chatbotgc': case 'chatbotgrp': await chatbotCmd.chatbotgc(ctx); break;
       case 'chatbotdm':            await chatbotCmd.chatbotdm(ctx);    break;
+      case 'ffrank': {
+        const ffinfoCmd = require('../commands/ffinfo');
+        await ffinfoCmd.execute(sock, msg, args, ctx);
+        break;
+      }
 
       // ─── UZAIR MD: Imported from ProBoy-MD (100 new commands) ──────
       case '3dlogo': case 'logo3d': case 'genlogo': case 'logogen':
@@ -731,7 +742,7 @@ const handleMessage = async (sock, m, botNum) => {
         await lowpolyProboyCmd.execute(ctx); break;
       case 'manga':
         await mangaProboyCmd.execute(ctx); break;
-      case 'memesearch': case 'memes': case 'sm': case 'smeme': case 'gifsearch':
+      case 'memesearch': case 'memes': case 'meme': case 'sm': case 'smeme': case 'gifsearch':
         await memesearchProboyCmd.execute(ctx); break;
       case 'monochrome':
         await monochromeProboyCmd.execute(ctx); break;
@@ -868,7 +879,7 @@ const handleMessage = async (sock, m, botNum) => {
         await cyanHiraCmd.execute(ctx); break;
       case 'd':
         await dHiraCmd.execute(ctx); break;
-      case 'dalle':
+      case 'dalle': case 'imagine':
         await dalleHiraCmd.execute(ctx); break;
       case 'darkblue':
         await darkblueHiraCmd.execute(ctx); break;
@@ -1092,9 +1103,6 @@ module.exports = {
   setBotName,
   getBotName,
 };
-
-
-
 
 
 

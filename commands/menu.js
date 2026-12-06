@@ -93,8 +93,8 @@ const run = async (ctx) => {
 ╔════════════════════════════════
 ║          🎮 FF COMMANDS 🎮           
 ╠════════════════════════════════
-║ 🎯 .ffinfo  — Free Fire ID ki info
-║ 🏆 .ffrank  — Pakistan Leaderboard rank
+║ 🎯 .ffinfo  — Free Fire player info (UID required)
+║ 🏆 .ffrank  — Free Fire BR/CS rank details (UID required)
 ╚════════════════════════════════
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -328,8 +328,6 @@ const run = async (ctx) => {
 ║ 📸 .ssweb      — Screenshot of any website
 ║ 🪪 .jid        — View WhatsApp JID
 ║ 📊 .numberinfo — Get number information
-║ 🔍 .tginfo     — View Telegram username info
-║ ✅ .banchecker — Check if number is banned
 ║ 📱 .indiannumber — Indian number information
 ║ 🔧 .calc  — Calculate math expressions
 ║ 🔧 .define  — 📚 Get definitions from Urban Dictionary (all definitions in separate messages)
@@ -444,8 +442,6 @@ const run = async (ctx) => {
 ║ 🤖 .chatgpt   — Ask anything to ChatGPT
 ║ 🤖 .gpt4      — GPT-4 AI
 ║ 🤖 .gpt3      — GPT-3 AI
-║ 💎 .gemini    — Chat with Google Gemini
-║ 🌐 .meta      — Chat with Meta AI
 ║ 😈 .wormgpt   — Chat with WormGPT
 ║ 🤖 .deepseek  — DeepSeek AI
 ║ 🤖 .llama3    — Meta LLaMA 3
@@ -462,7 +458,7 @@ const run = async (ctx) => {
 ║ 📐 .mathgpt   — Math solver AI
 ║ ✍️  .grammar   — Grammar fixer AI
 ║ 💻 .codegpt   — Code generator AI
-║ 🎨 .imagine   — Generate AI image
+║ 🎨 .imagine   — Generate AI image (DALL-E handler)
 ║ 🖼️  .hd        — Enhance image to HD
 ║ 🤖 .3dlogo  — Generate 3D logo images from a text prompt
 ║ 🤖 .adorablekawaii  — Generate AI image in adorable kawaii style
@@ -601,15 +597,8 @@ const run = async (ctx) => {
 ║ 🐕 .dog      — Random dog pic
 ║ 🦊 .fox      — Random fox pic
 ║ 🐈 .cat      — Random cat pic
-║ 🥷 .naruto   — Naruto pic
-║ 🗡️  .sasuke   — Sasuke pic
-║ 👁️  .itachi   — Itachi pic
-║ 💕 .nezuko   — Nezuko pic
-║ ⚔️  .mikasa   — Mikasa pic
 ║ 💕 .waifu    — Random waifu pic
-║ 🌌 .space    — Space wallpaper
-║ 🕌 .islamic  — Islamic wallpaper
-║ 🎮 .freefire — Free Fire wallpaper
+║ 🎮 .freefire — Free Fire player info (UID required)
 ╚══════════════════════════════╝
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -620,7 +609,7 @@ const run = async (ctx) => {
 ╚══════════════════════════════╝
 
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-💀 Total Commands : 300+
+💀 Total Commands : 399
 © Powered by UZAIR X ALONE MD BOT
 🇵🇰 Made in Pakistan 🇵🇰
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -643,15 +632,15 @@ const run = async (ctx) => {
   if (fs.existsSync(menuImagePath)) {
     await sock.sendMessage(from, {
       image: fs.readFileSync(menuImagePath),
-      caption: menuText,
-      contextInfo: contextInfo
-    }, { quoted: msg });
-  } else {
-    await sock.sendMessage(from, {
-      text: menuText,
+      caption: '⚡ *UZAIR MD BOT — Full command menu*',
       contextInfo: contextInfo
     }, { quoted: msg });
   }
+
+  await sock.sendMessage(from, {
+    text: menuText,
+    contextInfo: contextInfo
+  }, { quoted: msg });
 
   if (fs.existsSync(menuAudioPath)) {
     await sock.sendMessage(from, {
@@ -665,7 +654,6 @@ const run = async (ctx) => {
 };
 
 module.exports = { run };
-
 
 
 
