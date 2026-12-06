@@ -25,51 +25,7 @@ const path    = require('path');
 const config  = require('../config/config');
 const db      = require('../database/db');
 
-const formatPremiumMenu = (text) => {
-  const lines = String(text).trim().split(/\r?\n/);
-  const formatted = [];
-  let section = 0;
-
-  for (let index = 0; index < lines.length; index += 1) {
-    const line = lines[index];
-    const title = lines[index + 1]?.match(/\*([^*]+)\*/)?.[1];
-    if (/^━+$/.test(line.trim()) && title && /^━+$/.test((lines[index + 2] || '').trim())) {
-      section += 1;
-      const cleanTitle = title.replace(/\bCOMMANDS?\b/gi, '').trim().toUpperCase();
-      formatted.push('', `${String(section).padStart(2, '0')} / ${cleanTitle}`);
-      index += 2;
-      continue;
-    }
-
-    if (/^[╔╠╚][═]+[╗╣╝]?$/.test(line.trim())) continue;
-    if (/^▓+$/.test(line.trim())) continue;
-    if (/^\s*║/.test(line)) {
-      const content = line.replace(/^\s*║\s?/, '').trimEnd();
-      formatted.push(/FF COMMANDS/i.test(content) ? '00 / FREE FIRE' : `› ${content}`);
-      continue;
-    }
-    const commandCount = line.match(/Total Commands\s*:\s*(\d+)/i);
-    if (commandCount) {
-      formatted.push(`✦ Total Commands: ${commandCount[1]}`);
-      continue;
-    }
-    if (/Powered by/i.test(line)) {
-      formatted.push('© Powered by UZAIR × ALONE MD BOT');
-      continue;
-    }
-    if (/^\s*>.*DEVELOPER\s*:/i.test(line)) {
-      formatted.push('> ✦ Developer: UZAIR');
-      continue;
-    }
-    if (/^━+$/.test(line.trim())) {
-      formatted.push('┈┈┈┈┈┈┈┈┈┈┈┈');
-      continue;
-    }
-    formatted.push(line);
-  }
-
-  return formatted.join('\n').replace(/\n{3,}/g, '\n\n').trim();
-};
+const formatClassicMenu = (text) => String(text).trim();
 
 const run = async (ctx) => {
   const { sock, msg, from, botNum, isGroup, react, sender } = ctx;
@@ -120,7 +76,7 @@ const run = async (ctx) => {
 
   const menuText =
 `
-『 A L O N E  M D 』
+『 ALONE MD BOT 』
 ✦ Simple • Fast • Powerful
 ┈┈┈┈┈┈┈┈┈┈┈┈┈
 
@@ -128,7 +84,7 @@ const run = async (ctx) => {
 🤖 Bot: ALONE MD BOT
 👤 User: ${userName}
 📱 Number: ${displayNumber}
-👑 Developer: UZAIR
+👑 By: ALONE MD BOT
 🌐 Mode: ${modeEmoji}
 🔑 Prefix: ${prefix}
 🕒 Time: ${time}
@@ -661,21 +617,21 @@ const run = async (ctx) => {
 
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 💀 Total Commands : 406
-© Powered by UZAIR X ALONE MD BOT
+© Powered by ALONE MD BOT
 🇵🇰 Made in Pakistan 🇵🇰
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
 
-> ☠️ *𝑫𝑬𝑽𝑬𝑳𝑶𝑷𝑬𝑹 : 𝑼𝒁𝑨𝑰𝑹* ☠️`;
+> ☠️ *BY ALONE MD BOT* ☠️`;
 
-  const premiumMenuText = formatPremiumMenu(menuText);
+  const classicMenuText = formatClassicMenu(menuText);
 
   const contextInfo = {
     forwardingScore: 999,
     isForwarded: true,
     forwardedNewsletterMessageInfo: {
-      newsletterJid: '120363408257827053@newsletter',
+      newsletterJid: '120363405921199455@newsletter',
       serverMessageId: 143,
-      newsletterName: 'UZAIR X ALONE MD BOT'
+      newsletterName: 'ALONE MD BOT'
     }
   };
 
@@ -691,7 +647,7 @@ const run = async (ctx) => {
   }
 
   await sock.sendMessage(from, {
-    text: premiumMenuText,
+    text: classicMenuText,
     contextInfo: contextInfo
   }, { quoted: msg });
 
@@ -706,5 +662,4 @@ const run = async (ctx) => {
   await react('✅');
 };
 
-module.exports = { run, formatPremiumMenu };
-
+module.exports = { run, formatClassicMenu };

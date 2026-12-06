@@ -511,8 +511,7 @@ const handleMessage = async (sock, m, botNum) => {
       case 'emojimix':    await stickerCmd.emojimix(ctx);    break;
 
       // Media
-      case 'play':              await mediaCmd.play(ctx);  break;
-      case 'song':              await songCmd.execute(ctx); break;
+      case 'play': case 'song': await songCmd.execute(ctx); break;
       case 'video':             await mediaCmd.video(ctx);  break;
       case 'gif':               await mediaCmd.gif(ctx);    break;
       case 'tomp3':             await mediaCmd.tomp3(ctx);  break;
@@ -1108,5 +1107,4 @@ module.exports = {
   setBotName,
   getBotName,
 };
-
 

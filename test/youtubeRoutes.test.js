@@ -21,10 +21,9 @@ test('YouTube URL validation accepts supported video URL forms only', () => {
   assert.equal(normalizeYoutubeUrl('https://youtube.com/'), null);
 });
 
-test('.play stays unchanged while .song, .ytmp3, and .ytmp4 use the new handlers', () => {
+test('.play and .song share the new audio handler while video uses its dedicated handler', () => {
   const handler = fs.readFileSync(path.join(projectRoot, 'handlers/messageHandler.js'), 'utf8');
-  assert.match(handler, /case 'play':\s+await mediaCmd\.play\(ctx\)/);
-  assert.match(handler, /case 'song':\s+await songCmd\.execute\(ctx\)/);
+  assert.match(handler, /case 'play': case 'song':\s+await songCmd\.execute\(ctx\)/);
   assert.match(handler, /case 'ytmp3':\s+await songCmd\.execute\(ctx\)/);
   assert.match(handler, /case 'ytmp4':\s+await ytmp4Cmd\.execute\(ctx\)/);
 });

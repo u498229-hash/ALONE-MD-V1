@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const blockCommand = require('../commands/block');
 const shayariCommand = require('../commands/shayari');
 const hugCommand = require('../commands/hug');
-const { formatPremiumMenu } = require('../commands/menu');
+const { formatClassicMenu } = require('../commands/menu');
 const { getActionCommand } = hugCommand;
 
 const projectRoot = path.resolve(__dirname, '..');
@@ -90,11 +90,11 @@ test('shayari command replies locally without an external API', async () => {
   assert.match(replies[0], /ALONE MD BOT/);
 });
 
-test('menu formatter applies the selected Premium layout and keeps command entries', () => {
+test('menu formatter restores the classic boxed layout and keeps command entries', () => {
   const input = [
-    '『 A L O N E  M D 』',
+    '『 ALONE MD BOT 』',
     '✦ Simple • Fast • Powerful',
-    '👑 Developer: UZAIR',
+    '👑 By: ALONE MD BOT',
     '━━━━━━━━━━━━',
     '  🛠️  *GENERAL COMMANDS*',
     '━━━━━━━━━━━━',
@@ -105,17 +105,26 @@ test('menu formatter applies the selected Premium layout and keeps command entri
     '  🔍  *SEARCH COMMANDS*',
     '━━━━━━━━━━━━',
     '║ 🖼️ .image — Search images',
+    '╚══════════╝',
+    '© Powered by ALONE MD BOT',
   ].join('\n');
-  const output = formatPremiumMenu(input);
+  const output = formatClassicMenu(input);
 
-  assert.match(output, /『 A L O N E  M D 』/);
+  assert.match(output, /『 ALONE MD BOT 』/);
   assert.match(output, /✦ Simple • Fast • Powerful/);
-  assert.match(output, /👑 Developer: UZAIR/);
-  assert.match(output, /01 \/ GENERAL/);
-  assert.match(output, /02 \/ SEARCH/);
-  assert.match(output, /› 📋 \.menu/);
-  assert.match(output, /› 🖼️ \.image/);
-  assert.doesNotMatch(output, /╔|╚|━━━━━━━━/);
+  assert.match(output, /👑 By: ALONE MD BOT/);
+  assert.match(output, /╔══════════╗/);
+  assert.match(output, /║ 📋 \.menu/);
+  assert.match(output, /━━━━━━━━━━━━/);
+  assert.match(output, /© Powered by ALONE MD BOT/);
+  assert.doesNotMatch(output, /UZAIR/);
+});
+
+test('menu uses the requested WhatsApp Channel identity', () => {
+  const menu = fs.readFileSync(path.join(projectRoot, 'commands/menu.js'), 'utf8');
+  assert.match(menu, /newsletterJid:\s*'120363405921199455@newsletter'/);
+  assert.match(menu, /newsletterName:\s*'ALONE MD BOT'/);
+  assert.doesNotMatch(menu, /UZAIR/);
 });
 
 test('menu-listed repaired aliases have routes and unsupported entries are not advertised', () => {

@@ -72,8 +72,7 @@ test('.song empty query returns before searching or attempting a download', asyn
   assert.deepEqual(reactions, []);
 });
 
-test('.song has a dedicated route while .play keeps its original handler', () => {
+test('.play and .song both use the audio-only downloader route', () => {
   const handler = fs.readFileSync(path.join(projectRoot, 'handlers/messageHandler.js'), 'utf8');
-  assert.match(handler, /case 'play':\s+await mediaCmd\.play\(ctx\)/);
-  assert.match(handler, /case 'song':\s+await songCmd\.execute\(ctx\)/);
+  assert.match(handler, /case 'play': case 'song':\s+await songCmd\.execute\(ctx\)/);
 });
