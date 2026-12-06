@@ -11,6 +11,7 @@ const logger = require('../utils/logger');
 
 const MAX_AUDIO_BYTES = 25 * 1024 * 1024;
 const MAX_DURATION_SECONDS = 15 * 60;
+const DOWNLOAD_TIMEOUT_MS = 180000;
 
 function normalizeYoutubeUrl(value) {
   try {
@@ -63,6 +64,9 @@ async function searchSong(query) {
 async function downloadAudio(video) {
   if (!ffmpegPath) throw new Error('ffmpeg_unavailable');
   const tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'alone-md-song-'));
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), DOWNLOAD_TIMEOUT_MS);
+  timeout.unref?.();
 
   try {
     await ytdlp.exec(video.url, {
@@ -76,7 +80,7 @@ async function downloadAudio(video) {
       noProgress: true,
       ffmpegLocation: ffmpegPath,
       matchFilter: `duration <= ${MAX_DURATION_SECONDS}`,
-    }, { timeout: 180000 });
+    }, { signal: controller.signal });
 
     const files = await fs.readdir(tempDir);
     const audioFile = files.find((file) => file.toLowerCase().endsWith('.mp3'));
@@ -89,6 +93,7 @@ async function downloadAudio(video) {
 
     return await fs.readFile(audioPath);
   } finally {
+    clearTimeout(timeout);
     await fs.rm(tempDir, { recursive: true, force: true });
   }
 }
@@ -100,6 +105,27 @@ function safeFileName(title) {
     .trim()
     .slice(0, 100);
   return `${cleaned || 'song'}.mp3`;
+}
+
+function safeErrorSummary(error) {
+  const details = [];
+  if (error?.name) details.push(`type=${String(error.name).slice(0, 32)}`);
+  if (error?.code) details.push(`code=${String(error.code).slice(0, 48)}`);
+  if (Number.isInteger(error?.exitCode)) details.push(`exit=${error.exitCode}`);
+  if (error?.signal) details.push(`signal=${String(error.signal).slice(0, 16)}`);
+
+  const rawDetail = error?.stderr || error?.message || '';
+  const detail = String(rawDetail)
+    .replace(/https?:\/\/[^\s"'<>]+/gi, '[URL]')
+    .replace(/\b(bearer\s+)[a-z0-9._~+\/=\-]+/gi, '$1[REDACTED]')
+    .replace(/(\b(?:api[\s_-]*key|token|password)\s*[:=]\s*)[^\s,;]+/gi, '$1[REDACTED]')
+    .replace(/[\r\n\t]+/g, ' ')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+    .slice(0, 300);
+  if (detail) details.push(detail);
+
+  return details.join(' | ') || 'unknown_error';
 }
 
 function createSongCommand(dependencies = {}) {
@@ -128,8 +154,7 @@ function createSongCommand(dependencies = {}) {
       }, { quoted: msg });
       await react('✅');
     } catch (error) {
-      // Log only a short error category; never log provider payloads or credentials.
-      logger.error('song download failed:', error?.code || error?.name || 'unknown_error');
+      logger.error('song download failed:', safeErrorSummary(error));
       await react('❌');
       await ctx.reply(`❌ *${toSmallCaps('failed to play song')}!*`);
     }
@@ -142,4 +167,5 @@ module.exports = {
   downloadAudio,
   resolveVideo,
   normalizeYoutubeUrl,
+  safeErrorSummary,
 };

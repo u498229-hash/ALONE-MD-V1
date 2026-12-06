@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
-const { createSongCommand } = require('../commands/song');
+const { createSongCommand, safeErrorSummary } = require('../commands/song');
 
 const projectRoot = path.resolve(__dirname, '..');
 
@@ -56,6 +56,22 @@ test('.song download failure sends an error but no misleading preview image', as
   assert.equal(replies.length, 1);
   assert.ok(replies[0].includes('ꜰᴀɪʟᴇᴅ'));
   assert.deepEqual(reactions, ['⏳', '❌']);
+});
+
+test('song error diagnostics show useful failure details while redacting URLs and credentials', () => {
+  const summary = safeErrorSummary({
+    name: 'ChildProcessError',
+    code: 'ERR_CHILD_PROCESS_STDIO_MAXBUFFER',
+    exitCode: 1,
+    stderr: 'ERROR: login required https://youtube.com/watch?v=secret token=private-value',
+  });
+
+  assert.match(summary, /type=ChildProcessError/);
+  assert.match(summary, /code=ERR_CHILD_PROCESS_STDIO_MAXBUFFER/);
+  assert.match(summary, /exit=1/);
+  assert.match(summary, /login required/);
+  assert.doesNotMatch(summary, /youtube\.com|secret|private-value/);
+  assert.ok(summary.length <= 450);
 });
 
 test('.song empty query returns before searching or attempting a download', async () => {
