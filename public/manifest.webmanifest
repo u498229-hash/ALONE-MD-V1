@@ -1,6 +1,6 @@
 {
   "name": "ALONE MD BOT Pairing",
-  "short_name": "UZAIR Pair",
+  "short_name": "ALONE Pair",
   "description": "WhatsApp website pairing for ALONE MD BOT",
   "start_url": "/pair",
   "scope": "/",
@@ -9,10 +9,10 @@
   "theme_color": "#090d1c",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/alone-md-logo.png",
+      "sizes": "1672x941",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

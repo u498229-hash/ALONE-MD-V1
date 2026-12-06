@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#080b12">
   <meta name="description" content="Pair your WhatsApp account with ALONE MD BOT using a secure website pairing code.">
   <title>WhatsApp Pairing | ALONE MD BOT</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/alone-md-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="/alone-md-logo.png">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,8 +23,8 @@
   <header class="topbar" id="home">
     <div class="header-main">
       <a class="brand" href="#home" aria-label="ALONE MD BOT pairing home">
-        <span class="brand-mark" aria-hidden="true">U</span>
-        <span class="brand-copy"><strong>UZAIR <i>MD BOT</i></strong><small data-i18n="brandSubtitle">WHATSAPP PAIRING SYSTEM</small></span>
+        <span class="brand-mark" aria-hidden="true"><img src="/alone-md-logo.png" alt=""></span>
+        <span class="brand-copy"><strong>ALONE <i>MD BOT</i></strong><small data-i18n="brandSubtitle">WHATSAPP PAIRING SYSTEM</small></span>
       </a>
       <div class="header-actions">
         <button id="aboutButton" class="icon-button about-button" type="button" aria-label="About this portal" title="About">•••</button>
@@ -52,15 +53,17 @@
       <div class="hero-content">
         <div class="hero-copy">
           <p class="eyebrow" data-i18n="heroEyebrow">MULTI-DEVICE · WHATSAPP</p>
-          <h1 id="hero-title">UZAIR<br><span>MD BOT</span></h1>
+          <h1 id="hero-title">ALONE<br><span>MD BOT</span></h1>
           <p class="hero-description" data-i18n="heroDescription">Link WhatsApp to the bot with a short-lived pairing code.</p>
         </div>
         <div class="hero-orbit" aria-label="ALONE MD BOT avatar">
           <span class="orbit-ring"></span>
-          <img class="orbit-avatar" src="/bot-avatar.jpg" alt="ALONE MD BOT avatar">
+          <img class="orbit-avatar" src="/alone-md-logo.png" alt="ALONE MD BOT logo">
           <span class="orbit-spark spark-one"></span><span class="orbit-spark spark-two"></span>
         </div>
       </div>
+      <div class="hero-callout"><strong>CONNECT YOUR WHATSAPP</strong><span>GET PAIRING CODE</span></div>
+      <div class="hero-progress" aria-hidden="true"><i></i></div>
       <div class="hero-stats" aria-label="Pairing status summary">
         <div class="hero-stat"><strong>01</strong><span data-i18n="statBackend">LIVE BACKEND</span></div>
         <div class="hero-stat"><strong id="heroLinked">—</strong><span data-i18n="statLinked">LINKED ACCOUNTS</span></div>
@@ -80,8 +83,8 @@
       </div>
 
       <div class="connection-grid">
-        <section id="serverCard" class="server-card panel" aria-label="Pairing server">
-          <button id="serverToggle" class="server-card-head" type="button" aria-expanded="true" aria-controls="serverOptions">
+        <section id="serverCard" class="server-card panel collapsed" aria-label="Pairing server">
+          <button id="serverToggle" class="server-card-head" type="button" aria-expanded="false" aria-controls="serverOptions">
             <span class="server-icon" aria-hidden="true">◈</span>
             <span class="server-head-copy"><small data-i18n="selectedEndpoint">SELECTED SERVER</small><strong data-i18n="mainServer">MAIN PAIRING SERVER</strong></span>
             <span class="server-head-state"><i class="pulse-dot"></i><span id="serverStatusText" data-i18n="checking">CHECKING…</span><b class="chevron">⌄</b></span>
@@ -101,16 +104,15 @@
             <label for="phone" data-i18n="phoneLabel">PHONE NUMBER</label>
             <div class="phone-wrap"><span class="phone-prefix" aria-hidden="true">+</span><input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="e.g. 923001234567" required></div>
             <p class="hint" data-i18n="numberHint">Add the country code. Local Pakistan (03…) and Bangladesh (01…) numbers are recognized.</p>
-            <button id="submitButton" class="primary-button" type="submit"><span data-i18n="requestCode">GENERATE PAIRING CODE</span><span aria-hidden="true">↗</span></button>
           </form>
           <p id="status" class="status" role="status" aria-live="polite" data-i18n="privacyNote">Your number is sent only to this bot server to request a WhatsApp pairing code.</p>
-
-          <section id="codePanel" class="code-panel" hidden aria-labelledby="codeTitle">
-            <div class="code-title-row"><div><p class="micro-label" data-i18n="stepCodeCaps">STEP 03 · LINK DEVICE</p><h4 id="codeTitle" data-i18n="yourCode">YOUR PAIRING CODE</h4></div><span id="countdown" class="countdown"></span></div>
-            <div class="code-row"><code id="pairCode" class="pair-code">----</code><button id="copyButton" class="copy-button" type="button" data-i18n="copy">Copy</button></div>
-            <ol class="mini-steps"><li data-i18n="waStep1">Open WhatsApp on your phone.</li><li data-i18n="waStep2">Settings → Linked devices → Link a device.</li><li data-i18n="waStep3">Choose “Link with phone number instead” and enter this code.</li></ol>
-            <p class="code-warning" data-i18n="codeWarning">Keep this code private. Anyone with it may link a device to your WhatsApp account.</p>
-          </section>
+        </section>
+        <button id="submitButton" class="primary-button" type="submit" form="pairForm"><span data-i18n="requestCode">GENERATE PAIRING CODE</span><span aria-hidden="true">↗</span></button>
+        <section id="codePanel" class="code-panel panel" hidden aria-labelledby="codeTitle">
+          <div class="code-title-row"><div><p class="micro-label" data-i18n="stepCodeCaps">STEP 03 · LINK DEVICE</p><h4 id="codeTitle" data-i18n="yourCode">YOUR PAIRING CODE</h4></div><span id="countdown" class="countdown"></span></div>
+          <div class="code-row"><code id="pairCode" class="pair-code">----</code><button id="copyButton" class="copy-button" type="button" data-i18n="copy">Copy</button></div>
+          <ol class="mini-steps"><li data-i18n="waStep1">Open WhatsApp on your phone.</li><li data-i18n="waStep2">Settings → Linked devices → Link a device.</li><li data-i18n="waStep3">Choose “Link with phone number instead” and enter this code.</li></ol>
+          <p class="code-warning" data-i18n="codeWarning">Keep this code private. Anyone with it may link a device to your WhatsApp account.</p>
         </section>
       </div>
     </section>
@@ -155,6 +157,7 @@
     <section id="commands" class="commands-section panel">
       <div class="commands-intro"><p class="eyebrow" data-i18n="afterPairing">AFTER PAIRING</p><h2 id="commandsTitle" data-i18n="commandsTitleText">Explore the bot menu</h2><p data-i18n="commandsDescription">Send .menu in WhatsApp to see the commands available to your connected account.</p></div>
       <div class="feature-chips"><span>General &amp; utilities</span><span>Groups &amp; moderation</span><span>Media &amp; stickers</span><span>AI &amp; image tools</span><span>Search &amp; information</span><span>Games &amp; fun</span></div>
+      <figure class="menu-preview"><img src="/menu.jpg" alt="ALONE MD BOT WhatsApp .menu artwork" loading="lazy"><figcaption><span class="pulse-dot" aria-hidden="true"></span> ALONE MD BOT · WHATSAPP MENU</figcaption></figure>
     </section>
 
     <section class="faq-section" aria-labelledby="faqTitle">
@@ -170,7 +173,7 @@
   <dialog id="aboutDialog" class="about-dialog">
     <form method="dialog"><button class="dialog-close" aria-label="Close">×</button></form>
     <p class="eyebrow" data-i18n="aboutKicker">ABOUT THIS PORTAL</p><h2>ALONE MD BOT</h2>
-    <p data-i18n="aboutText">This website requests a WhatsApp pairing code from the bot’s own backend. It does not collect visitor analytics or provide bot customization.</p>
+    <p data-i18n="aboutText">This website requests a WhatsApp pairing code from the bot’s own backend and does not collect visitor analytics.</p>
     <p class="dialog-note" data-i18n="aboutNote">Only pair a number you own or are authorized to link.</p>
   </dialog>
 </body>
