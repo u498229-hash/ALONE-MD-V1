@@ -1,4 +1,4 @@
-# UZAIR MD Bot
+# ALONE MD Bot
 
 WhatsApp multi-device bot (Node.js, Baileys). The existing bot structure and command plugins are retained; new WhatsApp sessions are paired through the bot's website rather than a Telegram pairing bot.
 
@@ -48,7 +48,7 @@ Run the offline pairing API regression tests with `npm test`. These verify the w
 
 ## Pairing portal design
 
-The refreshed pairing portal is inspired by the layout and interaction patterns of the [Gojo X Kaguya Pairing Portal](https://gojoxkaguya-pairing.vercel.app/). This bot uses its own UZAIR MD BOT identity and backend. The redesign intentionally omits bot customization, the reference creator’s branding and links, and simulated multi-server or visitor counts. Server status, active linked-account count, pending requests, and uptime come from this one Express/Baileys process.
+The refreshed pairing portal is inspired by the layout and interaction patterns of the [Gojo X Kaguya Pairing Portal](https://gojoxkaguya-pairing.vercel.app/). This bot uses its own ALONE MD BOT identity and backend. The redesign intentionally omits bot customization, the reference creator’s branding and links, and simulated multi-server or visitor counts. Server status, active linked-account count, pending requests, and uptime come from this one Express/Baileys process.
 
 The QR text utility creates a generic QR image for text or a link; it is not a WhatsApp authentication QR. Pairing continues to use the temporary WhatsApp code. The page also offers dark/light themes, English/Roman Urdu labels, a small installable app shell, a pairing guide, and an FAQ. The cached page shell may display offline, but pairing and QR endpoints still require the bot server to be reachable.
 

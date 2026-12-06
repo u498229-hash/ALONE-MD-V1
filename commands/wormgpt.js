@@ -1,5 +1,5 @@
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/WORMGPT.JS
+//      ALONE MD BOT — COMMANDS/WORMGPT.JS
 //      WormGPT AI Command
 // ============================================
 

@@ -1,5 +1,5 @@
 // ============================================
-//    UZAIR  MD BOT — HANDLERS/CALLHANDLER.JS
+//    ALONE MD BOT — HANDLERS/CALLHANDLER.JS
 //    Incoming Call Handler
 // ============================================
 
@@ -33,7 +33,7 @@ const handleCall = async (sock, calls, botNum) => {
           text:
 `📵 *Call Rejected!*
 
-${toSmallCaps('UZAIR MD')} does not accept calls.
+${toSmallCaps('ALONE MD')} does not accept calls.
 
 _Please use text or send a message instead._`,
         });

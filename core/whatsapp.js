@@ -1,23 +1,23 @@
 // ============================================
-//      UZAIR MD BOT — CORE/WHATSAPP.JS
+//      ALONE MD BOT — CORE/WHATSAPP.JS
 //      WhatsApp Connection Handler
 //      Developer: UZAIR
 // ============================================
 
 // ============================================
-//      UZAIR MD BOT — CORE/WHATSAPP.JS
+//      ALONE MD BOT — CORE/WHATSAPP.JS
 //      WhatsApp Connection Handler
 //      Developer: UZAIR
 // ============================================
 
 // ============================================
-//      UZAIR MD BOT — CORE/WHATSAPP.JS
+//      ALONE MD BOT — CORE/WHATSAPP.JS
 //      WhatsApp Connection Handler
 //      Developer: UZAIR
 // ============================================
 
 // ============================================
-//      UZAIR MD BOT — CORE/WHATSAPP.JS
+//      ALONE MD BOT — CORE/WHATSAPP.JS
 //      WhatsApp Connection Handler
 //      Developer: UZAIR
 // ============================================
@@ -290,7 +290,7 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
         } catch {}
         try {
           const now = new Date();
-          const successText = `✅ *Bot Connected Successfully!*\n\n📱 *Number:* \`+${actualBotNum}\`\n📅 *Date:* ${now.toLocaleDateString()}\n⏰ *Time:* ${now.toLocaleTimeString()}\n\n🤖 *Bot Name:* ${botName}\n🔗 *Session:* Active\n\n> _Powered by UZAIR MD BOT_`;
+          const successText = `✅ *Bot Connected Successfully!*\n\n📱 *Number:* \`+${actualBotNum}\`\n📅 *Date:* ${now.toLocaleDateString()}\n⏰ *Time:* ${now.toLocaleTimeString()}\n\n🤖 *Bot Name:* ${botName}\n🔗 *Session:* Active\n\n> _Powered by ALONE MD BOT_`;
           await telegramBot.sendMessage(telegramChatId, successText, { parse_mode: 'Markdown' });
         } catch {}
       }
@@ -298,11 +298,11 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
       // Welcome message
       const fullUserJid = sock.user?.id || `${actualBotNum}@s.whatsapp.net`;
       const now = new Date();
-      const h = toSmallCaps('UZAIR MD BOT - connected');
+      const h = toSmallCaps('ALONE MD BOT - connected');
       const s = toSmallCaps('system online & ready');
       const t = toSmallCaps('type .menu to view commands');
 
-      const messageText = `🚀 *${h}*\n\n📱 *Number:* +${actualBotNum}\n📅 *Date:* ${now.toLocaleDateString()}\n⏰ *Time:* ${now.toLocaleTimeString()}\n\n✨ *Status:* ${s}.\n🛠 *${t}.*\n\n> Powered by UZAIR MD BOT`;
+      const messageText = `🚀 *${h}*\n\n📱 *Number:* +${actualBotNum}\n📅 *Date:* ${now.toLocaleDateString()}\n⏰ *Time:* ${now.toLocaleTimeString()}\n\n✨ *Status:* ${s}.\n🛠 *${t}.*\n\n> Powered by ALONE MD BOT`;
 
       await sock.sendMessage(fullUserJid, {
         image: { url: './assets/menu.jpg' },

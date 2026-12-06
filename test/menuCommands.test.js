@@ -87,12 +87,12 @@ test('shayari command replies locally without an external API', async () => {
 
   assert.equal(replies.length, 1);
   assert.match(replies[0], /Aaj ki Shayari/);
-  assert.match(replies[0], /UZAIR MD BOT/);
+  assert.match(replies[0], /ALONE MD BOT/);
 });
 
 test('menu formatter applies the selected Premium layout and keeps command entries', () => {
   const input = [
-    '『 U Z A I R  M D 』',
+    '『 A L O N E  M D 』',
     '✦ Simple • Fast • Powerful',
     '👑 Developer: UZAIR',
     '━━━━━━━━━━━━',
@@ -108,7 +108,7 @@ test('menu formatter applies the selected Premium layout and keeps command entri
   ].join('\n');
   const output = formatPremiumMenu(input);
 
-  assert.match(output, /『 U Z A I R  M D 』/);
+  assert.match(output, /『 A L O N E  M D 』/);
   assert.match(output, /✦ Simple • Fast • Powerful/);
   assert.match(output, /👑 Developer: UZAIR/);
   assert.match(output, /01 \/ GENERAL/);

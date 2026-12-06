@@ -1,7 +1,7 @@
 {
-  "name": "UZAIR MD BOT Pairing",
+  "name": "ALONE MD BOT Pairing",
   "short_name": "UZAIR Pair",
-  "description": "WhatsApp website pairing for UZAIR MD BOT",
+  "description": "WhatsApp website pairing for ALONE MD BOT",
   "start_url": "/pair",
   "scope": "/",
   "display": "standalone",

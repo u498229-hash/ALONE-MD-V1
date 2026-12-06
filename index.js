@@ -1,5 +1,5 @@
 // ============================================
-//         UZAIR MD BOT — INDEX.JS
+//         ALONE MD BOT — INDEX.JS
 //         Main Entry Point
 // ============================================
 
@@ -63,7 +63,7 @@ try {
 
   app.get('/healthz', (req, res) => {
     res.json({
-      bot: 'UZAIR MD BOT',
+      bot: 'ALONE MD BOT',
       version: config.version,
       status: 'running',
       uptime: `${Math.floor(process.uptime())}s`,
@@ -86,4 +86,4 @@ const shutdown = () => {
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
 
-logger.success('UZAIR MD Bot is initialized.');
+logger.success('ALONE MD Bot is initialized.');

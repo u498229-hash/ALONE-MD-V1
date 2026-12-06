@@ -65,7 +65,7 @@ function createYtMp4Command(dependencies = {}) {
       await sock.sendMessage(from, {
         video: buffer,
         mimetype: 'video/mp4',
-        caption: `🎬 *${video.title}*\n_${toSmallCaps('downloaded by UZAIR MD')}_`,
+        caption: `🎬 *${video.title}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
       }, { quoted: msg });
       await react('✅');
     } catch (error) {

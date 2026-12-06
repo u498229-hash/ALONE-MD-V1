@@ -7,20 +7,20 @@ const { toSmallCaps } = require('../utils/fonts');
 const CONSTANTS = {
 
   // ─── Bot Info ────────────────────────────────
-  BOT_NAME: toSmallCaps('UZAIR MD'),
+  BOT_NAME: toSmallCaps('ALONE MD'),
   DEVELOPER: toSmallCaps('UZAIR'),
   VERSION: '1.0.0',
 
   // ─── Status Messages ─────────────────────────
   MESSAGES: {
     CONNECTED: `╔═══════════════════════╗
-║   ${toSmallCaps('UZAIR MD')} - CONNECTED   ║
+║   ${toSmallCaps('ALONE MD')} - CONNECTED   ║
 ╚═══════════════════════╝
 
 ✅ *Bot is now Online!*
 📱 WhatsApp connected successfully.`,
 
-    DISCONNECTED: `⚠️ *${toSmallCaps('UZAIR MD')}* has been disconnected.`,
+    DISCONNECTED: `⚠️ *${toSmallCaps('ALONE MD')}* has been disconnected.`,
 
     UNAUTHORIZED: `❌ *Access Denied!*\nYou are not authorized to use this command.`,
 
@@ -36,15 +36,15 @@ const CONSTANTS = {
   // ─── Telegram Messages ───────────────────────
   TELEGRAM: {
     WELCOME: (firstName) =>
-`🤖 *Welcome to ${toSmallCaps('UZAIR MD')} Bot!*
+`🤖 *Welcome to ${toSmallCaps('ALONE MD')} Bot!*
 
 Hello *${firstName}* 👋
 
 THIS IS PROFESSIONAL & MULTI FEATURES MD BOT 
-THIS MD BOT MADE BY UZAIR MD
+THIS MD BOT MADE BY ALONE MD
 
 ━━━━━━━━━━━━━━━━━━
-👨‍💻 *Developer:* ${toSmallCaps('UZAIR MD')}
+👨‍💻 *Developer:* ${toSmallCaps('ALONE MD')}
 🔖 *Version:* 1.0.0
 ━━━━━━━━━━━━━━━━━━
 
@@ -53,7 +53,7 @@ Please verify below to continue 👇`,
     VERIFIED: (firstName) =>
 `✅ *Verification Successful!*
 
-Welcome *${firstName}*! You now have full access to *${toSmallCaps('UZAIR MD')}* bot.
+Welcome *${firstName}*! You now have full access to *${toSmallCaps('ALONE MD')}* bot.
 
 ━━━━━━━━━━━━━━━━━━
 📋 *Available Commands:*

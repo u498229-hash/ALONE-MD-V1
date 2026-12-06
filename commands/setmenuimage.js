@@ -6,7 +6,7 @@
 /**
  * SetMenuImage Command - Owner only
  * Set/change the menu image by replying to an image
- * Structure: UZAIR MD BOT (Web2Apk)
+ * Structure: ALONE MD BOT (Web2Apk)
  */
 
 'use strict';

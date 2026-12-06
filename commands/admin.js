@@ -1,5 +1,5 @@
 // ============================================
-//      UZAIR MD BOT — COMMANDS/ADMIN.JS
+//      ALONE MD BOT — COMMANDS/ADMIN.JS
 //      Owner-Only Admin Commands
 // ============================================
 
@@ -99,7 +99,7 @@ const broadcast = async (ctx) => {
     for (const jid of groups) {
       try {
         await sock.sendMessage(jid, {
-          text: `📢 *${toSmallCaps('broadcast message')}*\n\n${text}\n\n_ʙʏ ${toSmallCaps('UZAIR  MD')}_`
+          text: `📢 *${toSmallCaps('broadcast message')}*\n\n${text}\n\n_ʙʏ ${toSmallCaps('ALONE MD')}_`
         });
         sent++;
         await new Promise(r => setTimeout(r, 500));

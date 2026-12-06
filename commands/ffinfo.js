@@ -38,7 +38,7 @@
  * Free Fire Player Info Command
  * COMMAND: .ffinfo
  * USAGE: .ffinfo <UID>
- * Updated By UZAIR MD BOT
+ * Updated By ALONE MD BOT
  */
 
 /**
@@ -81,14 +81,14 @@
  * Free Fire Player Info Command
  * COMMAND: .ffinfo
  * USAGE: .ffinfo <UID>
- * Updated By UZAIR MD BOT
+ * Updated By ALONE MD BOT
  */
 
 /**
  * Free Fire Player Info Command
  * COMMAND: .ffinfo
  * USAGE: .ffinfo <UID>
- * Fixed By UZAIR MD BOT
+ * Fixed By ALONE MD BOT
  */
 
 'use strict';
@@ -342,7 +342,7 @@ module.exports = {
 ┌ *Public Craftland Maps*
 Not Found
 ━━━━━━━━━━━━━━━━━━━━━━
-        _ʙʏ UZAIR MD BOT_`;
+        _ʙʏ ALONE MD BOT_`;
 
       // ── Fetch banner image ────────────────────────────────────────────────
       let imageSent = false;

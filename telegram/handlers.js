@@ -1,5 +1,5 @@
 // ============================================
-//     UZAIR MD BOT — TELEGRAM/HANDLERS.JS
+//     ALONE MD BOT — TELEGRAM/HANDLERS.JS
 //     Telegram Message & Command Handlers
 // ============================================
 
@@ -45,7 +45,7 @@ const handleStart = async (bot, chatId, userId, firstName) => {
 
   // If already verified, show commands page
   if (verified) {
-    const verifiedText = makeBox('UZAIR MD BOT', 
+    const verifiedText = makeBox('ALONE MD BOT',
       `✅ Welcome back *${firstName}*!\n\n` +
       `📋 AVAILABLE COMMANDS:\n\n` +
       `🔗 /reqpair <number> — Connect WhatsApp\n` +
@@ -63,9 +63,9 @@ const handleStart = async (bot, chatId, userId, firstName) => {
   }
 
   // Show welcome message with buttons in same message
-  const welcomeText = makeBox('WELCOME TO UZAIR MD BOT', 
+  const welcomeText = makeBox('WELCOME TO ALONE MD BOT',
     `🤖 Hello *${firstName}* 👋\n\n` +
-    `THIS IS UZAIR MD BOT WITH MANY FEATURES\n\n` +
+    `THIS IS ALONE MD BOT WITH MANY FEATURES\n\n` +
     `👨‍💻 Developer: UZAIR\n` +
     `🔖 Version: ${config.version}\n` +
     `📞 Owner: ${OWNER_NUMBER}\n\n` +
@@ -113,7 +113,7 @@ const handleVerify = async (bot, chatId, userId, firstName, messageId) => {
   
   const successText = makeBox('VERIFICATION SUCCESSFUL', 
     `✅ Congratulations *${firstName}*!\n\n` +
-    `You now have full access to *UZAIR MD BOT*.\n\n` +
+    `You now have full access to *ALONE MD BOT*.\n\n` +
     `📋 AVAILABLE COMMANDS:\n\n` +
     `🔗 /reqpair <number> — Connect WhatsApp\n` +
     `❓ /help — Show all commands\n` +
@@ -155,7 +155,7 @@ const handleHelp = async (bot, chatId, userId) => {
   }
 
   const text = makeBox('HELP MENU', 
-    `📖 UZAIR MD BOT — Help Menu\n\n` +
+    `📖 ALONE MD BOT — Help Menu\n\n` +
     `🤖 TELEGRAM COMMANDS:\n\n` +
     `/start — Start the bot\n` +
     `/reqpair <number> — Generate WhatsApp pairing code\n` +
@@ -196,7 +196,7 @@ const handleStatus = async (bot, chatId, userId) => {
   const uptimeStr = `${Math.floor(uptime / 3600)}h ${Math.floor((uptime % 3600) / 60)}m ${uptime % 60}s`;
 
   const text = makeBox('BOT STATUS', 
-    `📊 UZAIR MD BOT Status\n\n` +
+    `📊 ALONE MD BOT Status\n\n` +
     `🟢 Status: Online\n` +
     `⚡ Version: ${config.version}\n` +
     `⏱️ Uptime: ${uptimeStr}\n\n` +

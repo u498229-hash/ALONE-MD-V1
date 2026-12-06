@@ -1,5 +1,5 @@
 // ============================================
-//    UZAIR  MD BOT — COMMANDS/DOWNLOADER.JS
+//    ALONE MD BOT — COMMANDS/DOWNLOADER.JS
 // ============================================
 
 'use strict';
@@ -114,7 +114,7 @@ const ytmp4 = async (ctx) => {
     await sock.sendMessage(from, {
       video:    Buffer.from(buffer.data),
       mimetype: 'video/mp4',
-      caption:  `🎬 *${title}*\n_${toSmallCaps('downloaded by UZAIR  MD')}_`,
+      caption:  `🎬 *${title}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
     });
 
     await react('✅');
@@ -196,7 +196,7 @@ const tiktok = async (ctx) => {
     await sock.sendMessage(from, {
       video:    Buffer.from(buffer.data),
       mimetype: 'video/mp4',
-      caption:  `🎵 *${toSmallCaps('tiktok video')}*\n_${toSmallCaps('downloaded by UZAIR  MD')}_`,
+      caption:  `🎵 *${toSmallCaps('tiktok video')}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
     });
 
     await react('✅');
@@ -247,12 +247,12 @@ const instagram = async (ctx) => {
       await sock.sendMessage(from, {
         video:    Buffer.from(buffer.data),
         mimetype: 'video/mp4',
-        caption:  `📸 *${toSmallCaps('instagram video')}*\n_${toSmallCaps('downloaded by UZAIR  MD')}_`,
+        caption:  `📸 *${toSmallCaps('instagram video')}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
       }, { quoted: msg });
     } else {
       await sock.sendMessage(from, {
         image:   Buffer.from(buffer.data),
-        caption: `📸 *${toSmallCaps('instagram photo')}*\n_${toSmallCaps('downloaded by UZAIR  MD')}_`,
+        caption: `📸 *${toSmallCaps('instagram photo')}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
       }, { quoted: msg });
     }
 
@@ -298,7 +298,7 @@ const facebook = async (ctx) => {
     await sock.sendMessage(from, {
       video:    Buffer.from(buffer.data),
       mimetype: 'video/mp4',
-      caption:  `📘 *${toSmallCaps('facebook video')}*\n_${toSmallCaps('downloaded by UZAIR  MD')}_`,
+      caption:  `📘 *${toSmallCaps('facebook video')}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
     });
 
     await react('✅');
@@ -347,12 +347,12 @@ const twitter = async (ctx) => {
       await sock.sendMessage(from, {
         video:    Buffer.from(buffer.data),
         mimetype: 'video/mp4',
-        caption:  `🐦 *${toSmallCaps('twitter video')}*\n_${toSmallCaps('downloaded by UZAIR  MD')}_`,
+        caption:  `🐦 *${toSmallCaps('twitter video')}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
       });
     } else {
       await sock.sendMessage(from, {
         image:   Buffer.from(buffer.data),
-        caption: `🐦 *${toSmallCaps('twitter media')}*\n_${toSmallCaps('downloaded by UZAIR  MD')}_`,
+        caption: `🐦 *${toSmallCaps('twitter media')}*\n_${toSmallCaps('downloaded by ALONE MD')}_`,
       });
     }
 

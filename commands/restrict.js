@@ -1,5 +1,5 @@
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/RESTRICT.JS
+//      ALONE MD BOT — COMMANDS/RESTRICT.JS
 //      User Restriction System (LID/JID Based)
 // ============================================
 

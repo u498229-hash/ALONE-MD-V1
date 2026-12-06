@@ -41,7 +41,7 @@ const sstatus = async (ctx) => {
                            targetMsg.message?.videoMessage?.caption || '';
 
     // Caption: Original + Bold Small Caps Signature
-    const caption = `${originalCaption ? originalCaption + '\n\n' : ''}> ${boldSmallCaps('saved by a UZAIR MD BOT')}`;
+    const caption = `${originalCaption ? originalCaption + '\n\n' : ''}> ${boldSmallCaps('saved by a ALONE MD BOT')}`;
     
     // Media bhejo (Owner ke DM mein)
     const isVideo = targetMsg.message?.videoMessage || targetMsg.message?.extendedTextMessage?.contextInfo?.quotedMessage?.videoMessage;

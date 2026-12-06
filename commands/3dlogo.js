@@ -40,7 +40,7 @@ module.exports = {
             }
 
             // Send all generated images
-            const botName = config.botName || 'UZAIR MD';
+            const botName = config.botName || 'ALONE MD';
             for (let i = 0; i < images.length; i++) {
                 const imageUrl = images[i];
                 const caption = i === 0 

@@ -1,5 +1,5 @@
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/FUN.JS
+//      ALONE MD BOT — COMMANDS/FUN.JS
 //      Fun Commands
 // ============================================
 

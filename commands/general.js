@@ -1,5 +1,5 @@
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/GENERAL.JS
+//      ALONE MD BOT — COMMANDS/GENERAL.JS
 //      General Commands — ping, alive, info...
 // ============================================
 
@@ -68,7 +68,7 @@ const info = async (ctx) => {
   const totalRam = (os.totalmem() / 1024 / 1024 / 1024).toFixed(1);
   const freeRam  = (os.freemem() / 1024 / 1024 / 1024).toFixed(1);
 
-  const content = `📛 Name: UZAIR  MD
+  const content = `📛 Name: ALONE MD
 ┃ 👨‍💻 Developer: UZAIR  RAI
 ┃ 🔖 Version: v${config.version}
 ┃ 🌐 Platform: WhatsApp Multi-Device

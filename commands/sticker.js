@@ -87,7 +87,7 @@ const toimg = async (ctx) => {
 
     await sock.sendMessage(from, {
       image:   buffer,
-      caption: `🖼️ *${toSmallCaps('sticker to image')}*\n_${toSmallCaps('by UZAIR MD BOT')}_`,
+      caption: `🖼️ *${toSmallCaps('sticker to image')}*\n_${toSmallCaps('by ALONE MD BOT')}_`,
     }, { quoted: msg });
 
     await react('✅');

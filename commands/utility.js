@@ -1,5 +1,5 @@
 // ============================================
-//     UZAIR  MD BOT — COMMANDS/UTILITY.JS
+//     ALONE MD BOT — COMMANDS/UTILITY.JS
 //     Utility Commands
 // ============================================
 
@@ -117,7 +117,7 @@ const qr = async (ctx) => {
 
     await sock.sendMessage(from, {
       image:   buffer,
-      caption: `🔲 *QR Code Generated!*\n\n📝 *Content:* ${text}\n\n_by ${toSmallCaps('UZAIR MD BOT')}_`,
+      caption: `🔲 *QR Code Generated!*\n\n📝 *Content:* ${text}\n\n_by ${toSmallCaps('ALONE MD BOT')}_`,
     });
 
     await react('✅');

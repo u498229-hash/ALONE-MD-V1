@@ -10,7 +10,7 @@ const shayari = [
 
 const execute = async (ctx) => {
   const line = shayari[Math.floor(Math.random() * shayari.length)];
-  await ctx.reply(`🌙 *Aaj ki Shayari*\n\n${line}\n\n_— UZAIR MD BOT_`);
+  await ctx.reply(`🌙 *Aaj ki Shayari*\n\n${line}\n\n_— ALONE MD BOT_`);
 };
 
 module.exports = {

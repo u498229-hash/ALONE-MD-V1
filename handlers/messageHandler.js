@@ -47,7 +47,7 @@ const phoneinfoCmd   = require('../commands/phoneinfo');
 const sswebCmd       = require('../commands/ssweb');
 const numberinfoCmd  = require('../commands/numberinfo');
 
-// ─── UZAIR MD: Imported from ProBoy-MD (100 new commands) ──────
+// ─── ALONE MD: Imported from ProBoy-MD (100 new commands) ──────
 const cmd_3dlogoProboyCmd = require('../commands/3dlogo');
 const adorablekawaiiProboyCmd = require('../commands/adorablekawaii');
 const adviceProboyCmd = require('../commands/advice');
@@ -149,7 +149,7 @@ const wallpapersProboyCmd = require('../commands/wallpapers');
 const watercolorProboyCmd = require('../commands/watercolor');
 const ytProboyCmd = require('../commands/yt');
 
-// ─── UZAIR MD: Imported from HiraaMD (103 new commands) ──────
+// ─── ALONE MD: Imported from HiraaMD (103 new commands) ──────
 const addpremHiraCmd = require('../commands/addprem');
 const animeHiraCmd = require('../commands/anime');
 const animequoteHiraCmd = require('../commands/animequote');
@@ -634,7 +634,7 @@ const handleMessage = async (sock, m, botNum) => {
         break;
       }
 
-      // ─── UZAIR MD: Imported from ProBoy-MD (100 new commands) ──────
+      // ─── ALONE MD: Imported from ProBoy-MD (100 new commands) ──────
       case '3dlogo': case 'logo3d': case 'genlogo': case 'logogen':
         await cmd_3dlogoProboyCmd.execute(ctx); break;
       case 'adorablekawaii': case 'adorable_kawaii':
@@ -849,7 +849,7 @@ const handleMessage = async (sock, m, botNum) => {
       case 'yt': case 'youtube': case 'ytdl':
         await ytProboyCmd.execute(ctx); break;
 
-      // ─── UZAIR MD: Imported from HiraaMD (103 new commands) ──────
+      // ─── ALONE MD: Imported from HiraaMD (103 new commands) ──────
       case 'addprem':
         await addpremHiraCmd.execute(ctx); break;
       case 'anime':

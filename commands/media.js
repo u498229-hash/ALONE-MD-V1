@@ -1,5 +1,5 @@
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/MEDIA.JS
+//      ALONE MD BOT — COMMANDS/MEDIA.JS
 //      Media Commands (Instant Metadata Version)
 // ============================================
 
@@ -74,7 +74,7 @@ const play = async (ctx) => {
     if (!result) throw new Error('Search failed');
 
     const detailsText = 
-`🎧 *${toSmallCaps('UZAIR MD music player')}*
+`🎧 *${toSmallCaps('ALONE MD music player')}*
 
 🎵 *${toSmallCaps('title')}:* ${result.title}
 🔗 *${toSmallCaps('link')}:* ${result.url}
@@ -149,7 +149,7 @@ const video = async (ctx) => {
     if (!result) throw new Error('No results found');
 
     const detailsText = 
-`📽️ *${toSmallCaps('UZAIR MD video player')}*
+`📽️ *${toSmallCaps('ALONE MD video player')}*
 
 🎬 *${toSmallCaps('title')}:* ${result.title}
 🔗 *${toSmallCaps('link')}:* ${result.url}
@@ -194,7 +194,7 @@ const video = async (ctx) => {
     await sock.sendMessage(from, {
       video: Buffer.from(response.data),
       mimetype: 'video/mp4',
-      caption: `✅ *${result.title}*\n_ʙʏ ${toSmallCaps('UZAIR MD')}_`
+      caption: `✅ *${result.title}*\n_ʙʏ ${toSmallCaps('ALONE MD')}_`
     }, { quoted: msg });
 
     await react('✅');
@@ -229,7 +229,7 @@ const gif = async (ctx) => {
       video:    Buffer.from(buffer.data),
       mimetype: 'video/mp4',
       gifPlayback: true,
-      caption:  `🎬 *${toSmallCaps('gif')}: ${query}*\n_ʙʏ ${toSmallCaps('UZAIR MD')}_`,
+      caption:  `🎬 *${toSmallCaps('gif')}: ${query}*\n_ʙʏ ${toSmallCaps('ALONE MD')}_`,
     }, { quoted: msg });
 
     await react('✅');

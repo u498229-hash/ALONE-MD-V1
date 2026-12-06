@@ -66,7 +66,7 @@ const ccgen = async (ctx) => {
         results.push(`${card}|${mm}|${yyyy}|${cvv}`);
     }
 
-    const title = toSmallCaps("UZAIR  MD cc generator");
+    const title = toSmallCaps("ALONE MD cc generator");
     const header = toSmallCaps(cardType + ":");
     
     reply(`*${title}*\n\n*${header}*\n\n${results.join('\n')}`);

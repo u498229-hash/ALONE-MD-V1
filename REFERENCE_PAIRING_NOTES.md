@@ -12,7 +12,7 @@
 
 ## Adaptation choices
 
-- Keep the visual direction and relevant pairing utilities but use UZAIR MD BOT branding. Do not copy the reference’s Gojo identity, creator-specific links, or customization popup/feature.
+- Keep the visual direction and relevant pairing utilities but use ALONE MD BOT branding. Do not copy the reference’s Gojo identity, creator-specific links, or customization popup/feature.
 - This bot has one Express/Baileys process, so do not fabricate a server pool, capacity figures, visitor counts, or remote network telemetry. The redesigned page reports only local backend state, active linked sessions, pending pairs, and process uptime.
 - The generic QR API is rate-limited and clearly separated from account linking. The existing website pairing start/status flow and short-lived code remain the authentication path.
 

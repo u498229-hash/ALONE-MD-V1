@@ -38,7 +38,7 @@ const logger = {
   banner: () => console.log(`${colors.cyan}
 ╔═══════════════════════════════════════════╗
 ║                                           ║
-║        UZAIR MD BOT  —  WhatsApp Bot         ║
+║        ALONE MD BOT  —  WhatsApp Bot         ║
 ║                                           ║
 ║   Developer  :  UZAIR           ║
 ║   Version    :  v1.0.0                    ║

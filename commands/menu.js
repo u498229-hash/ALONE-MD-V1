@@ -1,20 +1,20 @@
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/MENU.JS
+//      ALONE MD BOT — COMMANDS/MENU.JS
 //      .menu Command — Full Command List
 // ============================================
 
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/MENU.JS
+//      ALONE MD BOT — COMMANDS/MENU.JS
 //      .menu Command — Full Command List
 // ============================================
 
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/MENU.JS
+//      ALONE MD BOT — COMMANDS/MENU.JS
 //      .menu Command — Full Command List
 // ============================================
 
 // ============================================
-//      UZAIR  MD BOT — COMMANDS/MENU.JS
+//      ALONE MD BOT — COMMANDS/MENU.JS
 //      .menu Command — Full Command List
 // ============================================
 
@@ -78,7 +78,7 @@ const run = async (ctx) => {
 
   // ─── Loading Animation ───
   if (isGroup) {
-    const { key } = await sock.sendMessage(from, { text: '⚡ *UZAIR MD BOT* — BOOTING...' }, { quoted: msg });
+    const { key } = await sock.sendMessage(from, { text: '⚡ *ALONE MD BOT* — BOOTING...' }, { quoted: msg });
 
     const frames = [
       { p: '20%',  b: '█░░░░░░░░░', s: '🔌 CONNECTING...'      },
@@ -91,7 +91,7 @@ const run = async (ctx) => {
     for (const frame of frames) {
       const loadingText =
         `┏━━━━━━━━━━━━━━━━━━┓\n` +
-        `┃  ⚡ UZAIR MD BOT  ┃\n` +
+        `┃  ⚡ ALONE MD BOT  ┃\n` +
         `┃  ${frame.b} ${frame.p.padStart(4)}\n` +
         `┃  ${frame.s}\n` +
         `┗━━━━━━━━━━━━━━━━━━┛`;
@@ -120,12 +120,12 @@ const run = async (ctx) => {
 
   const menuText =
 `
-『 U Z A I R  M D 』
+『 A L O N E  M D 』
 ✦ Simple • Fast • Powerful
 ┈┈┈┈┈┈┈┈┈┈┈┈┈
 
 👋 Welcome, ${userName}
-🤖 Bot: UZAIR MD BOT
+🤖 Bot: ALONE MD BOT
 👤 User: ${userName}
 📱 Number: ${displayNumber}
 👑 Developer: UZAIR
@@ -685,7 +685,7 @@ const run = async (ctx) => {
   if (fs.existsSync(menuImagePath)) {
     await sock.sendMessage(from, {
       image: fs.readFileSync(menuImagePath),
-      caption: '⚡ *UZAIR MD BOT — Full command menu*',
+      caption: '⚡ *ALONE MD BOT — Full command menu*',
       contextInfo: contextInfo
     }, { quoted: msg });
   }

@@ -1,5 +1,5 @@
 // ============================================
-//    UZAIR  MD BOT — HANDLERS/GROUPHANDLER.JS
+//    ALONE MD BOT — HANDLERS/GROUPHANDLER.JS
 //    WhatsApp Group Events Handler
 // ============================================
 
@@ -61,7 +61,7 @@ const handleGroupParticipants = async (sock, update, botNum) => {
 
 Hey @${number}, welcome to the group!
 
-_Powered by ${toSmallCaps('UZAIR  md')}_`;
+_Powered by ${toSmallCaps('ALONE MD')}_`;
 
           await sock.sendMessage(id, {
             text: welcomeText,

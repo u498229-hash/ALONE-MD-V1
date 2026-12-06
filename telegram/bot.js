@@ -1,5 +1,5 @@
 // ============================================
-//       UZAIR MD BOT — TELEGRAM/BOT.JS
+//       ALONE MD BOT — TELEGRAM/BOT.JS
 //       Telegram Bot Initializer & Router
 // ============================================
 

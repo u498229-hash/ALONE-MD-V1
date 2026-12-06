@@ -115,7 +115,7 @@ module.exports = {
       try {
         let res = await axios.get(`https://tenor.googleapis.com/v2/featured?key=AIzaSyAyimkuYQYF_FXVALexPuGQctUWRURdCYQ&contentfilter=high&media_filter=png_transparent&component=proactive&collection=emoji_kitchen_v5&q=${encodeURIComponent(text)}`);
         for (let item of res.data.results) {
-          await sock.sendImageAsSticker(from, item.url, msg, { packname: 'UZAIR MD', author: 'Uzair' });
+          await sock.sendImageAsSticker(from, item.url, msg, { packname: 'ALONE MD', author: 'Uzair' });
         }
         await react('✅');
       } catch(e) { reply(makeBox('❌ ERROR', e.message)); }
