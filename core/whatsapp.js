@@ -59,6 +59,16 @@ const db               = require('../database/db');
 const pairRequested = new Set();
 const readySet      = new Set();
 
+const withTimeout = (promise, timeoutMs, message) => {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(message)), timeoutMs);
+    }),
+  ]).finally(() => clearTimeout(timer));
+};
+
 const GROUP_LINKS = [
   'DkZjZdwI5JC51c1B54ASuM',
 ];
@@ -121,12 +131,24 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
     },
   });
 
+  // Persist temporary pairing credentials and subsequent WhatsApp updates.
+  sock.ev.on('creds.update', saveCreds);
+
   // Generate pair code if not registered
   if (!state.creds.registered && !pairRequested.has(clean)) {
     pairRequested.add(clean);
     try {
-      await new Promise(r => setTimeout(r, 3000));
-      const code          = await sock.requestPairingCode(clean);
+      await withTimeout(
+        sock.waitForSocketOpen(),
+        20000,
+        'Timed out connecting to WhatsApp before requesting a pairing code.'
+      );
+      const code          = await withTimeout(
+        sock.requestPairingCode(clean),
+        20000,
+        'Timed out while requesting a WhatsApp pairing code.'
+      );
+      if (!code) throw new Error('WhatsApp returned an empty pairing code.');
       const formattedCode = code?.match(/.{1,4}/g)?.join('-') || code;
 
       // Pairing codes are one-time credentials: keep them out of server logs.
@@ -176,6 +198,9 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
     } catch (err) {
       pairRequested.delete(clean);
       logger.error(`Failed pair code for ${clean}:`, err.message);
+      try { sock.end(err); } catch {}
+      if (!state.creds.registered) sessionManager.delete(clean);
+      throw err;
     }
   }
 
@@ -260,8 +285,6 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
       logger.success('Bot fully initialized!');
     }
   });
-
-  sock.ev.on('creds.update', saveCreds);
 
   sock.ev.on('messages.upsert', async (m) => {
     try {

@@ -34,6 +34,9 @@ The website and API are served by the same Express process. If exposing the pair
 - Fixed the missing dependency/version mismatch and repaired premium persistence and several broken utility/media/list commands.
 - Fixed prefix, anti-call, and uninstall config/file paths; enforced owner-only dispatch for sensitive commands, including `.boom`/`.spam` aliases.
 - Replaced Telegram-dependent pairing startup with a browser pairing page and scoped status/code API. Pairing codes are not written to server logs.
+- Pair-code startup now waits for the Baileys WebSocket to open, times out cleanly, and reports actionable server-side failures to the page. The code is displayed on the website; it is not sent by SMS or as a WhatsApp chat message.
+
+Run the offline pairing API regression tests with `npm test`. These verify the website/status flow with a mock WhatsApp backend; they do not sign in to a real WhatsApp account.
 
 `ADDED_COMMANDS.md` lists the imported ProBoy command set. `SKIPPED_COMMANDS.md` describes source commands intentionally not ported because they require a different database/loader architecture, duplicate existing functionality, or are unsafe. Bulk-SMS commands are blocked.
 
@@ -41,7 +44,7 @@ The website and API are served by the same Express process. If exposing the pair
 
 - Do not share WhatsApp session credentials or a generated pairing code.
 - Downloader, AI, image, and lookup commands depend on third-party services and may stop working if those services change, rate-limit requests, or require an account/API key. Local command routing and adapters are repaired, but external service uptime cannot be guaranteed.
-- Live WhatsApp sign-in and external API calls were not performed during these local code checks.
+- Live WhatsApp sign-in and external API calls were not performed during these local code checks. A successful `/healthz` response confirms the web process is running, not that WhatsApp is linked.
 
 ## Pairing portal design
 

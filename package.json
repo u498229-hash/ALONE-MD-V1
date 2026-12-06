@@ -4,7 +4,8 @@
   "description": "UZAIR - PROFESSIONAL MD BOT MADE BY UZAIR & ALONE",
   "main": "index.js",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "test": "node --test"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^6.5.0",

@@ -3,14 +3,27 @@
 const express = require('express');
 const { randomBytes } = require('crypto');
 const QRCode = require('qrcode');
+const logger = require('../utils/logger');
 
 const START_WINDOW_MS = 15 * 60 * 1000;
 const MAX_STARTS_PER_IP = 3;
+const STARTUP_TIMEOUT_MS = 60_000;
 const REQUEST_TTL_MS = 5 * 60 * 1000;
 const CODE_WINDOW_MS = 2 * 60 * 1000;
 const QR_WINDOW_MS = 60 * 1000;
 const MAX_QR_PER_IP = 20;
 const MAX_QR_TEXT_LENGTH = 500;
+
+function pairingFailureMessage(error) {
+  const detail = String(error?.message || '').toLowerCase();
+  if (/timed? out|timeout/.test(detail)) {
+    return 'WhatsApp did not respond in time. Check the Render logs and try again later.';
+  }
+  if (/connection closed|socket|websocket/.test(detail)) {
+    return 'The server lost its WhatsApp connection before generating a code. Check the Render logs.';
+  }
+  return 'WhatsApp could not generate a pairing code. Confirm this number is active on WhatsApp, use its full country code, and check the Render logs.';
+}
 
 function createWebPairingRouter({ startWhatsApp, pairManager, now = Date.now, uptime = () => process.uptime() }) {
   if (typeof startWhatsApp !== 'function' || !pairManager) {
@@ -141,7 +154,7 @@ function createWebPairingRouter({ startWhatsApp, pairManager, now = Date.now, up
     const currentRequest = currentId && requests.get(currentId);
     if (currentRequest && currentRequest.expiresAt > now()) {
       const codeExpired = currentRequest.codeExpiresAt && now() >= currentRequest.codeExpiresAt;
-      const timedOut = currentRequest.error || (now() - currentRequest.createdAt > 45_000 && !pairManager.isValid(phone));
+      const timedOut = currentRequest.error || (now() - currentRequest.createdAt > STARTUP_TIMEOUT_MS && !pairManager.isValid(phone));
       if (codeExpired || timedOut) {
         removeRequest(currentId);
       } else {
@@ -171,8 +184,9 @@ function createWebPairingRouter({ startWhatsApp, pairManager, now = Date.now, up
 
     Promise.resolve()
       .then(() => startWhatsApp(phone, null, null, null, true))
-      .catch(() => {
-        request.error = 'Could not start pairing. Check the server connection and try again later.';
+      .catch((error) => {
+        logger.error('Website pairing startup failed:', error?.message || error);
+        request.error = pairingFailureMessage(error);
       });
 
     return res.status(202).json({ requestId, status: 'starting' });
@@ -216,8 +230,11 @@ function createWebPairingRouter({ startWhatsApp, pairManager, now = Date.now, up
       return res.json({ status: 'expired', message: 'The pairing code expired. Start a new request.' });
     }
 
-    if (current - request.createdAt > 45_000) {
-      return res.json({ status: 'failed', error: 'No pairing code was generated. Check the phone number and try again.' });
+    if (current - request.createdAt > STARTUP_TIMEOUT_MS) {
+      return res.json({
+        status: 'failed',
+        error: 'WhatsApp did not produce a pairing code within 60 seconds. Check the Render logs before trying again.',
+      });
     }
 
     return res.json({ status: 'starting', message: 'Connecting to WhatsApp…' });
