@@ -2,9 +2,10 @@
 
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const { test } = require('node:test');
-const { createSongCommand, safeErrorSummary } = require('../commands/song');
+const { createSongCommand, safeErrorSummary, resolveYoutubeCookiesPath } = require('../commands/song');
 
 const projectRoot = path.resolve(__dirname, '..');
 
@@ -72,6 +73,18 @@ test('song error diagnostics show useful failure details while redacting URLs an
   assert.match(summary, /login required/);
   assert.doesNotMatch(summary, /youtube\.com|secret|private-value/);
   assert.ok(summary.length <= 450);
+});
+
+test('YouTube cookies secret file accepts Netscape format and rejects invalid files', async (t) => {
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'alone-song-cookies-test-'));
+  const cookiesPath = path.join(tempDir, 'youtube-cookies.txt');
+  t.after(() => fs.rmSync(tempDir, { recursive: true, force: true }));
+
+  fs.writeFileSync(cookiesPath, '# Netscape HTTP Cookie File\n.youtube.com\tTRUE\t/\tTRUE\t0\tSID\tfake-cookie\n');
+  assert.equal(await resolveYoutubeCookiesPath(cookiesPath), cookiesPath);
+
+  fs.writeFileSync(cookiesPath, 'not a cookie file\n');
+  await assert.rejects(resolveYoutubeCookiesPath(cookiesPath), /youtube_cookies_invalid_format/);
 });
 
 test('.song empty query returns before searching or attempting a download', async () => {

@@ -69,7 +69,8 @@ async function downloadAudio(video) {
   timeout.unref?.();
 
   try {
-    await ytdlp.exec(video.url, {
+    const cookiesFile = await resolveYoutubeCookiesPath();
+    const options = {
       format: 'bestaudio/best',
       extractAudio: true,
       audioFormat: 'mp3',
@@ -80,7 +81,10 @@ async function downloadAudio(video) {
       noProgress: true,
       ffmpegLocation: ffmpegPath,
       matchFilter: `duration <= ${MAX_DURATION_SECONDS}`,
-    }, { signal: controller.signal });
+    };
+    if (cookiesFile) options.cookies = cookiesFile;
+
+    await ytdlp.exec(video.url, options, { signal: controller.signal });
 
     const files = await fs.readdir(tempDir);
     const audioFile = files.find((file) => file.toLowerCase().endsWith('.mp3'));
@@ -128,6 +132,26 @@ function safeErrorSummary(error) {
   return details.join(' | ') || 'unknown_error';
 }
 
+async function resolveYoutubeCookiesPath(configuredPath = process.env.YOUTUBE_COOKIES_PATH) {
+  const cookiesPath = configuredPath || '/etc/secrets/youtube-cookies.txt';
+  let contents;
+
+  try {
+    contents = await fs.readFile(cookiesPath, 'utf8');
+  } catch (error) {
+    if (error?.code === 'ENOENT' && !configuredPath) return null;
+    if (error?.code === 'ENOENT') throw new Error('youtube_cookies_file_not_found');
+    throw new Error('youtube_cookies_file_unreadable');
+  }
+
+  const header = contents.split(/\r?\n/, 1)[0].replace(/^\uFEFF/, '').trim();
+  if (header !== '# Netscape HTTP Cookie File' && header !== '# HTTP Cookie File') {
+    throw new Error('youtube_cookies_invalid_format');
+  }
+
+  return cookiesPath;
+}
+
 function createSongCommand(dependencies = {}) {
   const findSong = dependencies.searchSong || searchSong;
   const getAudio = dependencies.downloadAudio || downloadAudio;
@@ -168,4 +192,5 @@ module.exports = {
   resolveVideo,
   normalizeYoutubeUrl,
   safeErrorSummary,
+  resolveYoutubeCookiesPath,
 };
