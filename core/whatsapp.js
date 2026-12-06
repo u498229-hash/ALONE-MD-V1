@@ -28,7 +28,7 @@ const {
   default: makeWASocket,
   useMultiFileAuthState,
   DisconnectReason,
-  fetchLatestBaileysVersion,
+  fetchLatestWaWebVersion,
   makeCacheableSignalKeyStore,
   Browsers,
 } = require('@whiskeysockets/baileys');
@@ -108,7 +108,16 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
   try { fs.mkdirSync(sessionPath, { recursive: true }); } catch(e) {}
 
   const { state, saveCreds } = await useMultiFileAuthState(sessionPath);
-  const { version }          = await fetchLatestBaileysVersion();
+  const versionInfo = await fetchLatestWaWebVersion();
+  const validVersion = Array.isArray(versionInfo?.version)
+    && versionInfo.version.length === 3
+    && versionInfo.version.every(Number.isInteger);
+  if (!versionInfo?.isLatest || !validVersion) {
+    const detail = versionInfo?.error?.message ? ` (${versionInfo.error.message})` : '';
+    throw new Error(`Could not fetch the current WhatsApp Web version; refusing a stale fallback${detail}.`);
+  }
+  const version = versionInfo.version;
+  logger.info(`Using WhatsApp Web client version ${version.join('.')}.`);
 
   const msgCache    = new Map();
   const msgRetryMap = new Map();
@@ -128,7 +137,7 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
       creds: state.creds,
       keys:  makeCacheableSignalKeyStore(state.keys, silentBaileysLogger),
     },
-    browser: ["Ubuntu", "Chrome", "20.0.04"],
+    browser: Browsers.ubuntu('Chrome'),
     markOnlineOnConnect: false,
     generateHighQualityLinkPreview: false,
     msgRetryCounterCache: msgRetryCache,
@@ -211,6 +220,10 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
       const phoneLabel = clean.length > 4 ? `${clean.slice(0, 2)}…${clean.slice(-2)}` : '[redacted]';
       let diagnostic = String(err?.stack || err?.message || err);
       diagnostic = diagnostic.replace(new RegExp(`\\+?${clean.split('').join('[\\s().-]*')}`, 'g'), phoneLabel);
+      const remoteStatus = Number(err?.output?.statusCode ?? err?.statusCode ?? err?.data?.reason);
+      if (Number.isInteger(remoteStatus) && remoteStatus > 0) {
+        diagnostic += `\nRemote WhatsApp status/reason: ${remoteStatus}`;
+      }
       if (pairingCodeForRedaction) {
         diagnostic = diagnostic
           .replaceAll(pairingCodeForRedaction, '[pairing code redacted]')

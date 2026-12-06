@@ -92,6 +92,25 @@ test('startup rejection produces an actionable safe status instead of a silent g
   assert.doesNotMatch(status.data.error, /447700900124|Timed out connecting/i);
 });
 
+test('remote 405 reports a registration handshake failure rather than a wrong entered code', async (t) => {
+  const { baseUrl } = await startTestServer(t, async () => {
+    throw Object.assign(new Error('Connection Failure'), { output: { statusCode: 405 } });
+  });
+
+  const started = await requestCode(baseUrl, '447700900125');
+  let status;
+  for (let attempt = 0; attempt < 20; attempt += 1) {
+    status = await readStatus(baseUrl, started.data.requestId);
+    if (status.data.status === 'failed') break;
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+
+  assert.equal(status.data.status, 'failed');
+  assert.match(status.data.error, /handshake \(405\)/i);
+  assert.match(status.data.error, /not an incorrect code-entry error/i);
+  assert.doesNotMatch(status.data.error, /447700900125|Connection Failure/i);
+});
+
 test('invalid phone is rejected before the WhatsApp startup function runs', async (t) => {
   let started = false;
   const { baseUrl } = await startTestServer(t, async () => { started = true; });

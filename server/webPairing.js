@@ -16,6 +16,10 @@ const MAX_QR_TEXT_LENGTH = 500;
 
 function pairingFailureMessage(error) {
   const detail = String(error?.message || '').toLowerCase();
+  const statusCode = Number(error?.output?.statusCode ?? error?.statusCode);
+  if (statusCode === 405) {
+    return 'WhatsApp rejected the device-registration handshake (405). This is not an incorrect code-entry error; check the Render logs.';
+  }
   if (/timed? out|timeout/.test(detail)) {
     return 'WhatsApp did not respond in time. Check the Render logs and try again later.';
   }
