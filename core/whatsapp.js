@@ -38,6 +38,7 @@ const fs   = require('fs');
 
 const config         = require('../config/config');
 const logger         = require('../utils/logger');
+const { resolveWhatsAppWebVersion } = require('../utils/whatsappVersion');
 
 if (!logger.child)  logger.child  = () => logger;
 if (!logger.trace)  logger.trace  = () => {};
@@ -108,16 +109,10 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
   try { fs.mkdirSync(sessionPath, { recursive: true }); } catch(e) {}
 
   const { state, saveCreds } = await useMultiFileAuthState(sessionPath);
-  const versionInfo = await fetchLatestWaWebVersion();
-  const validVersion = Array.isArray(versionInfo?.version)
-    && versionInfo.version.length === 3
-    && versionInfo.version.every(Number.isInteger);
-  if (!versionInfo?.isLatest || !validVersion) {
-    const detail = versionInfo?.error?.message ? ` (${versionInfo.error.message})` : '';
-    throw new Error(`Could not fetch the current WhatsApp Web version; refusing a stale fallback${detail}.`);
-  }
-  const version = versionInfo.version;
-  logger.info(`Using WhatsApp Web client version ${version.join('.')}.`);
+  const { version, source } = await resolveWhatsAppWebVersion(fetchLatestWaWebVersion);
+  const versionLog = `Using WhatsApp Web client version ${version.join('.')} (${source}).`;
+  if (source.includes('fallback')) logger.warn(versionLog);
+  else logger.info(versionLog);
 
   const msgCache    = new Map();
   const msgRetryMap = new Map();
