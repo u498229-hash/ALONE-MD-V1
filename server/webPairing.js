@@ -185,7 +185,7 @@ function createWebPairingRouter({ startWhatsApp, pairManager, now = Date.now, up
     Promise.resolve()
       .then(() => startWhatsApp(phone, null, null, null, true))
       .catch((error) => {
-        logger.error('Website pairing startup failed:', error?.message || error);
+        logger.error('Website pairing startup failed:', error?.stack || error?.message || error);
         request.error = pairingFailureMessage(error);
       });
 

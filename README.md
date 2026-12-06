@@ -34,7 +34,7 @@ The website and API are served by the same Express process. If exposing the pair
 - Fixed the missing dependency/version mismatch and repaired premium persistence and several broken utility/media/list commands.
 - Fixed prefix, anti-call, and uninstall config/file paths; enforced owner-only dispatch for sensitive commands, including `.boom`/`.spam` aliases.
 - Replaced Telegram-dependent pairing startup with a browser pairing page and scoped status/code API. Pairing codes are not written to server logs.
-- Pair-code startup now waits for Baileys' pairing-ready event before requesting a code, returns the exact eight-character code to the page, times out cleanly, and reports actionable server-side failures. The code is displayed on the website; it is not sent as an SMS or chat message.
+- Pair-code startup now waits for Baileys' pairing-ready event before requesting a code, returns the exact eight-character code to the page, times out cleanly, and reports actionable server-side failures. Baileys uses a separate silent logger so it cannot disable the app's Render logs; pairing errors are logged with phone and code redaction. The code is displayed on the website; it is not sent as an SMS or chat message.
 
 Run the offline pairing API regression tests with `npm test`. These verify the website/status flow with a mock WhatsApp backend; they do not sign in to a real WhatsApp account.
 

@@ -47,6 +47,17 @@ if (!logger.info)   logger.info   = () => {};
 if (!logger.warn)   logger.warn   = () => {};
 if (!logger.error)  logger.error  = () => {};
 
+const silentBaileysLogger = {
+  level: 'silent',
+  child: () => silentBaileysLogger,
+  trace: () => {},
+  debug: () => {},
+  fatal: () => {},
+  info: () => {},
+  warn: () => {},
+  error: () => {},
+};
+
 const sessionManager = require('./session');
 const pairManager    = require('../pair/pairManager');
 const { handleMessage, setOwner, addOwnerLID } = require('../handlers/messageHandler');
@@ -111,16 +122,11 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
 
   const sock = makeWASocket({
     version,
-    logger: Object.assign(logger, {
-      level: 'silent',
-      child: () => logger,
-      trace: () => {}, debug: () => {}, fatal: () => {},
-      info: () => {}, warn: () => {}, error: () => {}
-    }),
+    logger: silentBaileysLogger,
     printQRInTerminal: false,
     auth: {
       creds: state.creds,
-      keys:  makeCacheableSignalKeyStore(state.keys, logger),
+      keys:  makeCacheableSignalKeyStore(state.keys, silentBaileysLogger),
     },
     browser: ["Ubuntu", "Chrome", "20.0.04"],
     markOnlineOnConnect: false,
@@ -137,6 +143,7 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
   // Generate pair code if not registered
   if (!state.creds.registered && !pairRequested.has(clean)) {
     pairRequested.add(clean);
+    let pairingCodeForRedaction = '';
     try {
       await sock.waitForConnectionUpdate(
         (update) => Boolean(update.qr),
@@ -152,6 +159,7 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
       if (!/^[A-Za-z0-9]{8}$/.test(rawCode)) {
         throw new Error('WhatsApp returned a pairing code with an unexpected format.');
       }
+      pairingCodeForRedaction = rawCode;
       const formattedCode = `${rawCode.slice(0, 4)}-${rawCode.slice(4)}`;
 
       // Pairing codes are one-time credentials: keep them out of server logs.
@@ -200,7 +208,15 @@ const startWhatsApp = async (number, telegramBot = null, telegramChatId = null, 
 
     } catch (err) {
       pairRequested.delete(clean);
-      logger.error(`Failed pair code for ${clean}:`, err.message);
+      const phoneLabel = clean.length > 4 ? `${clean.slice(0, 2)}…${clean.slice(-2)}` : '[redacted]';
+      let diagnostic = String(err?.stack || err?.message || err);
+      diagnostic = diagnostic.replace(new RegExp(`\\+?${clean.split('').join('[\\s().-]*')}`, 'g'), phoneLabel);
+      if (pairingCodeForRedaction) {
+        diagnostic = diagnostic
+          .replaceAll(pairingCodeForRedaction, '[pairing code redacted]')
+          .replaceAll(`${pairingCodeForRedaction.slice(0, 4)}-${pairingCodeForRedaction.slice(4)}`, '[pairing code redacted]');
+      }
+      logger.error(`Failed pair code for ${phoneLabel}:`, diagnostic);
       try { sock.end(err); } catch {}
       if (!state.creds.registered) sessionManager.delete(clean);
       throw err;
